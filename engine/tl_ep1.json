@@ -1,0 +1,549 @@
+{
+ "ep": 1,
+ "dur": 85.220521,
+ "shots": [
+  {
+   "shot": "ext",
+   "start": 0.0,
+   "dur": 13.891926999999999,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "My name is Daniel. For almost three years, I worked night shifts as a maintenance technician at a private hospital.",
+     "file": "/home/claude/swt/vo/ep1/s00_0.wav",
+     "s": 0.6,
+     "e": 6.8924259999999995
+    },
+    {
+     "spk": "N",
+     "text": "Hospitals at night never scared me. I'd seen patients, families... I'd even seen people die.",
+     "file": "/home/claude/swt/vo/ep1/s00_1.wav",
+     "s": 7.242425999999999,
+     "e": 13.441927
+    }
+   ],
+   "caps": [
+    [
+     0.6,
+     1.8584852,
+     "My name is Daniel.",
+     false
+    ],
+    [
+     1.8584852,
+     4.0608343,
+     "For almost three years, I worked night",
+     false
+    ],
+    [
+     4.0608343,
+     7.192425999999999,
+     "shifts as a maintenance technician at a private hospital.",
+     false
+    ],
+    [
+     7.242425999999999,
+     9.7222264,
+     "Hospitals at night never scared me.",
+     false
+    ],
+    [
+     9.7222264,
+     11.375426666666668,
+     "I'd seen patients, families...",
+     false
+    ],
+    [
+     11.375426666666668,
+     14.041927000000001,
+     "I'd even seen people die.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "corridor_walk",
+   "start": 13.891926999999999,
+   "dur": 8.837323999999999,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "But two years ago, something happened there that still keeps me awake.",
+     "file": "/home/claude/swt/vo/ep1/s01_0.wav",
+     "s": 0.3,
+     "e": 3.6089339999999996
+    },
+    {
+     "spk": "N",
+     "text": "It started at 2:15 a.m. A nurse named Sarah called me up to Ward 7.",
+     "file": "/home/claude/swt/vo/ep1/s01_1.wav",
+     "s": 3.9589339999999997,
+     "e": 8.387324
+    }
+   ],
+   "caps": [
+    [
+     14.191927,
+     16.1221385,
+     "But two years ago, something happened there",
+     false
+    ],
+    [
+     16.1221385,
+     17.800860999999998,
+     "that still keeps me awake.",
+     false
+    ],
+    [
+     17.850861,
+     19.326991,
+     "It started at 2:15 a.m.",
+     false
+    ],
+    [
+     19.326991,
+     21.393573,
+     "A nurse named Sarah called me up",
+     false
+    ],
+    [
+     21.393572999999996,
+     22.879250999999996,
+     "to Ward 7.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "counter",
+   "start": 22.729250999999998,
+   "dur": 9.429865,
+   "lines": [
+    {
+     "spk": "S",
+     "text": "Daniel, can you check the light at the end of the ward? It's been flickering all night.",
+     "file": "/home/claude/swt/vo/ep1/s02_0.wav",
+     "s": 0.3,
+     "e": 4.605261
+    },
+    {
+     "spk": "D",
+     "text": "Busy night?",
+     "file": "/home/claude/swt/vo/ep1/s02_1.wav",
+     "s": 4.955260999999999,
+     "e": 5.431519999999999
+    },
+    {
+     "spk": "S",
+     "text": "Just a few patients. The last bed is empty.",
+     "file": "/home/claude/swt/vo/ep1/s02_2.wav",
+     "s": 5.7815199999999995,
+     "e": 8.979865
+    }
+   ],
+   "caps": [
+    [
+     23.029251,
+     24.802005529411762,
+     "Daniel, can you check the light at",
+     true
+    ],
+    [
+     24.802005529411762,
+     26.06825876470588,
+     "the end of the ward?",
+     true
+    ],
+    [
+     26.06825876470588,
+     27.634511999999997,
+     "It's been flickering all night.",
+     true
+    ],
+    [
+     27.684511999999998,
+     28.460770999999998,
+     "Busy night?",
+     true
+    ],
+    [
+     28.510771,
+     29.932257666666665,
+     "Just a few patients.",
+     true
+    ],
+    [
+     29.932257666666665,
+     32.309115999999996,
+     "The last bed is empty.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "ward_walk",
+   "start": 32.159116,
+   "dur": 4.802517,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "The ward was silent. Just the hum of the air conditioning... and the monitors.",
+     "file": "/home/claude/swt/vo/ep1/s03_0.wav",
+     "s": 0.3,
+     "e": 4.352517
+    }
+   ],
+   "caps": [
+    [
+     32.459115999999995,
+     33.616977999999996,
+     "The ward was silent.",
+     false
+    ],
+    [
+     33.616977999999996,
+     35.64323649999999,
+     "Just the hum of the air conditioning...",
+     false
+    ],
+    [
+     35.6432365,
+     37.111633000000005,
+     "and the monitors.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "flicker",
+     32.359116
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "switch",
+   "start": 36.961633,
+   "dur": 4.641382999999999,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Then, behind me, a heart monitor started beeping.",
+     "file": "/home/claude/swt/vo/ep1/s04_0.wav",
+     "s": 0.3,
+     "e": 3.241383
+    }
+   ],
+   "caps": [
+    [
+     37.261632999999996,
+     40.803016,
+     "Then, behind me, a heart monitor started beeping.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     38.461633
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "bed_reveal",
+   "start": 41.603016,
+   "dur": 7.891837,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "On the last bed lay an old man. Pale face. White hair. A blue hospital gown.",
+     "file": "/home/claude/swt/vo/ep1/s05_0.wav",
+     "s": 0.3,
+     "e": 5.713628
+    },
+    {
+     "spk": "D",
+     "text": "Sir... are you okay?",
+     "file": "/home/claude/swt/vo/ep1/s05_1.wav",
+     "s": 6.063628,
+     "e": 7.441837
+    }
+   ],
+   "caps": [
+    [
+     41.903015999999994,
+     44.271478249999994,
+     "On the last bed lay an old",
+     false
+    ],
+    [
+     44.271478249999994,
+     45.96323699999999,
+     "man. Pale face. White hair.",
+     false
+    ],
+    [
+     45.96323699999999,
+     47.616644,
+     "A blue hospital gown.",
+     false
+    ],
+    [
+     47.666644,
+     49.644853,
+     "Sir... are you okay?",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     41.603016
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "old_close",
+   "start": 49.494853,
+   "dur": 4.539637,
+   "lines": [
+    {
+     "spk": "W",
+     "text": "Please... don't let them leave me here.",
+     "file": "/home/claude/swt/vo/ep1/s06_0.wav",
+     "s": 1.2,
+     "e": 3.739637
+    }
+   ],
+   "caps": [
+    [
+     50.694853,
+     53.83449,
+     "Please... don't let them leave me here.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     49.494853
+    ],
+    [
+     "sting",
+     50.694853
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "turn_sarah",
+   "start": 54.03449,
+   "dur": 4.755464,
+   "lines": [
+    {
+     "spk": "S",
+     "text": "Daniel! Who are you talking to?",
+     "file": "/home/claude/swt/vo/ep1/s07_0.wav",
+     "s": 0.3,
+     "e": 2.3143759999999998
+    },
+    {
+     "spk": "D",
+     "text": "This patient. He needs help.",
+     "file": "/home/claude/swt/vo/ep1/s07_1.wav",
+     "s": 2.664376,
+     "e": 4.305464
+    }
+   ],
+   "caps": [
+    [
+     54.334489999999995,
+     56.648866,
+     "Daniel! Who are you talking to?",
+     true
+    ],
+    [
+     56.698865999999995,
+     58.93995399999999,
+     "This patient. He needs help.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "bed_empty",
+   "start": 58.789953999999994,
+   "dur": 7.159887,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "But when I looked back... the bed was empty. The sheets were perfectly made, like no one had ever been there.",
+     "file": "/home/claude/swt/vo/ep1/s08_0.wav",
+     "s": 0.8,
+     "e": 6.709887
+    }
+   ],
+   "caps": [
+    [
+     59.58995399999999,
+     60.99706995238095,
+     "But when I looked back...",
+     false
+    ],
+    [
+     60.99706995238095,
+     62.122762714285706,
+     "the bed was empty.",
+     false
+    ],
+    [
+     62.122762714285706,
+     64.09272504761904,
+     "The sheets were perfectly made, like no",
+     false
+    ],
+    [
+     64.09272504761904,
+     66.09984099999998,
+     "one had ever been there.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "hit",
+     59.389953999999996
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "counter2",
+   "start": 65.94984099999999,
+   "dur": 11.650907,
+   "lines": [
+    {
+     "spk": "D",
+     "text": "There was an old man in the last bed. Where did he go?",
+     "file": "/home/claude/swt/vo/ep1/s09_0.wav",
+     "s": 0.3,
+     "e": 3.032018
+    },
+    {
+     "spk": "S",
+     "text": "Daniel... that bed has been empty for eight years.",
+     "file": "/home/claude/swt/vo/ep1/s09_1.wav",
+     "s": 3.382018,
+     "e": 6.565351
+    },
+    {
+     "spk": "S",
+     "text": "The last patient in Bed 12 died there. At 2:17 a.m.",
+     "file": "/home/claude/swt/vo/ep1/s09_2.wav",
+     "s": 6.915351,
+     "e": 11.200907
+    }
+   ],
+   "caps": [
+    [
+     66.24984099999999,
+     67.72092761538461,
+     "There was an old man in the",
+     true
+    ],
+    [
+     67.72092761538461,
+     69.281859,
+     "last bed. Where did he go?",
+     true
+    ],
+    [
+     69.331859,
+     72.815192,
+     "Daniel... that bed has been empty for eight years.",
+     true
+    ],
+    [
+     72.865192,
+     75.59236399999999,
+     "The last patient in Bed 12 died",
+     true
+    ],
+    [
+     75.59236399999999,
+     77.75074799999999,
+     "there. At 2:17 a.m.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "watch",
+   "start": 77.600748,
+   "dur": 3.969773,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I looked at my watch.",
+     "file": "/home/claude/swt/vo/ep1/s10_0.wav",
+     "s": 0.3,
+     "e": 1.2646709999999999
+    },
+    {
+     "spk": "N",
+     "text": "It was 2:17.",
+     "file": "/home/claude/swt/vo/ep1/s10_1.wav",
+     "s": 1.614671,
+     "e": 2.769773
+    }
+   ],
+   "caps": [
+    [
+     77.900748,
+     79.165419,
+     "I looked at my watch.",
+     false
+    ],
+    [
+     79.215419,
+     80.370521,
+     "It was 2:17.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     79.215419
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "endcard",
+   "start": 81.570521,
+   "dur": 3.6500000000000004,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "boom",
+     81.570521
+    ]
+   ],
+   "card": "TO BE CONTINUED|PART 2"
+  }
+ ]
+}

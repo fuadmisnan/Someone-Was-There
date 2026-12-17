@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+const W = 1080, H = 1920;
+const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+R.setSize(W, H); R.setPixelRatio(1);
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25;
+document.body.appendChild(R.domElement);
+const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 300);
+const camFill = new THREE.PointLight('#fff4e8', 3.0, 9, 1.4); camFill.position.set(0.3, 0.4, 0); cam.add(camFill); scene.add(cam);
+
+// ---------- primitives
+const M = (c, x = {}) => new THREE.MeshLambertMaterial({color: c, ...x});
+const B = c => new THREE.MeshBasicMaterial({color: c});
+const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const sph = (r, m, a = 28, b = 20) => new THREE.Mesh(new THREE.SphereGeometry(r, a, b), m);
+const cyl = (a, b, h, m, s = 16) => new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, s), m);
+const cap = (r, l, m) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 14), m);
+const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
+function sh(o, cast = true) { o.traverse(c => { if (c.isMesh) { c.castShadow = cast; c.receiveShadow = true; } }); return o; }
+function textTex(lines, w, h, bg, fg, font, align = 'center') {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.font = font; x.textAlign = align; x.textBaseline = 'middle';
+  const L = lines.split('|'); L.forEach((l, i) => x.fillText(l, align === 'center' ? w / 2 : 20, h * (i + 1) / (L.length + 1)));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function camMove(p0, p1, l0, l1, k, fov = 40) {
+  cam.position.copy(p0.clone().lerp(p1, k)); cam.lookAt(l0.clone().lerp(l1, k)); cam.fov = fov; cam.updateProjectionMatrix();
+}
+
+// ---------- people
+function person(opt) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const skin = M(opt.skin || '#f1c9a1'), top = M(opt.top), pants = M(opt.pants || '#2b2a35'), shoe = M(opt.shoe || '#1e1c22');
+  const hips = new THREE.Group(); hips.position.y = 0.95; body.add(hips);
+  const torso = opt.gown ? new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.5, 1.25, 16), top) : cap(0.38, 0.5, top);
+  torso.position.y = opt.gown ? 0.5 : 0.55; hips.add(torso);
+  const headG = new THREE.Group(); headG.position.y = 1.55; hips.add(headG);
+  const neck = cyl(0.13, 0.15, 0.25, skin); neck.position.y = -0.38; headG.add(neck);
+  const head = sph(0.46, skin); headG.add(head);
+  const hc = opt.hairColor || '#2a2026';
+  if (opt.hair === 'short' || opt.hair === 'bun') { const h = new THREE.Mesh(new THREE.SphereGeometry(0.48, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.42), M(hc)); h.rotation.x = -0.35; headG.add(h); }
+  if (opt.hair === 'bun') { const b = sph(0.2, M(hc)); b.position.set(0, 0.25, -0.42); headG.add(b); }
+  if (opt.hair === 'white') {
+    const h = new THREE.Mesh(new THREE.SphereGeometry(0.475, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.3), M('#e9e6e2')); h.rotation.x = -0.5; headG.add(h);
+    for (const sx of [-1, 1]) { const t = sph(0.17, M('#ecebe8')); t.position.set(sx * 0.4, 0.05, -0.12); headG.add(t); }
+  }
+  if (opt.hair === 'cap') {
+    const c = cyl(0.47, 0.49, 0.28, M('#1b1e2a')); c.position.y = 0.3; headG.add(c);
+    const br = box(0.6, 0.04, 0.35, M('#14161f')); br.position.set(0, 0.18, 0.5); headG.add(br);
+    const badge = box(0.14, 0.1, 0.02, B('#d9b54a')); badge.position.set(0, 0.32, 0.48); headG.add(badge);
+  }
+  const face = new THREE.Group(); face.position.z = 0.44; headG.add(face);
+  const ink = B('#1b1620');
+  const eyes = [-0.16, 0.16].map(x => { const e = sph(0.05, ink, 12, 10); e.scale.set(1, 1.35, 0.5); e.position.set(x, 0.02, 0); face.add(e); return e; });
+  const brows = [-0.17, 0.17].map(x => { const b = box(0.19, 0.035, 0.03, M(opt.white ? '#d8d6d2' : '#1b1620')); b.position.set(x, 0.17, -0.01); face.add(b); return b; });
+  const mouth = new THREE.Mesh(new THREE.TorusGeometry(0.09, 0.017, 6, 16, Math.PI * 0.8), ink); mouth.position.set(0, -0.21, -0.02); mouth.rotation.z = Math.PI * 1.1; face.add(mouth);
+  const mouthO = sph(0.05, B('#3a1a22'), 12, 8); mouthO.scale.set(1.2, 0.2, 0.4); mouthO.position.set(0, -0.2, 0.01); face.add(mouthO);
+  const arms = [-1, 1].map(sx => {
+    const sg = new THREE.Group(); sg.position.set(sx * 0.48, 1.2, 0); hips.add(sg);
+    const a = cap(0.13, 0.62, top); a.position.y = -0.42; sg.add(a);
+    const hnd = sph(0.12, skin); hnd.position.y = -0.85; sg.add(hnd);
+    sg.rotation.z = sx * 0.08; return sg;
+  });
+  const legs = [-1, 1].map(sx => {
+    const lg = new THREE.Group(); lg.position.set(sx * 0.2, 0.05, 0); hips.add(lg);
+    const l = cap(0.15, 0.55, opt.gown ? skin : pants); l.position.y = -0.45; lg.add(l);
+    const s = box(0.24, 0.14, 0.38, shoe); s.position.set(0, -0.9, 0.08); lg.add(s);
+    return lg;
+  });
+  if (opt.extra) opt.extra(hips, arms, headG);
+  const P = {g, body, hips, headG, eyes, brows, mouth, mouthO, arms, legs, opt};
+  sh(g, opt.shadow !== false);
+  g.scale.setScalar(opt.scale || 1);
+  scene.add(g); return P;
+}
+function pose(P, s = {}) {
+  const t = s.t || 0, wk = s.walk || 0;
+  P.g.visible = s.vis !== false;
+  P.g.position.set(s.x || 0, s.y || 0, s.z || 0); P.g.rotation.set(0, s.ry || 0, 0);
+  P.body.rotation.set(0, 0, 0); P.body.position.set(0, 0, 0);
+  if (s.lying) { P.body.rotation.x = -Math.PI / 2; P.body.position.set(0, 1.05, 1.6); }
+  const ph = t * 7.5;
+  P.legs[0].rotation.x = Math.sin(ph) * 0.55 * wk; P.legs[1].rotation.x = -Math.sin(ph) * 0.55 * wk;
+  P.hips.position.y = 0.95 + Math.abs(Math.cos(ph)) * 0.05 * wk + (s.bob ? 0.015 * Math.sin(t * 2.2) : 0);
+  P.arms[0].rotation.set(-Math.sin(ph) * 0.4 * wk, 0, -0.08); P.arms[1].rotation.set(Math.sin(ph) * 0.4 * wk, 0, 0.08);
+  if (s.sit) { P.legs.forEach(l => { l.rotation.x = -1.45; }); P.hips.position.y = s.sitH || 0.55; }
+  if (s.floor) { P.legs.forEach(l => { l.rotation.x = -1.5; }); P.hips.position.y = 0.18; }
+  if (s.armR !== undefined) P.arms[1].rotation.x = -s.armR;
+  if (s.armL !== undefined) P.arms[0].rotation.x = -s.armL;
+  if (s.phoneR) { P.arms[1].rotation.set(-2.6, 0, 0.55); }
+  if (s.reach) { P.arms[1].rotation.x = -1.4 * s.reach; P.arms[0].rotation.x = -1.2 * s.reach; }
+  P.headG.rotation.set(s.hp || 0, s.hy || 0, s.hr || 0);
+  const w = s.worry || 0;
+  P.brows[0].rotation.z = 0.38 * w; P.brows[1].rotation.z = -0.38 * w; P.brows.forEach(b => b.position.y = 0.17 + 0.03 * w);
+  let bl = 1; for (const bt of (s.blinks || [])) { const d = Math.abs(t - bt); if (d < 0.09) bl = Math.min(bl, d / 0.09); }
+  if (s.closed) bl = 0.08;
+  P.eyes.forEach((e, i) => { e.scale.y = 1.35 * Math.max(0.08, bl); e.position.x = (i ? 1 : -1) * 0.16 + (s.ex || 0); e.position.y = 0.02 + (s.ey || 0); });
+  const talk = s.talk ? Math.max(0, Math.sin(t * 17) * 0.5 + 0.5) : 0;
+  P.mouth.visible = talk < 0.25; P.mouthO.visible = talk >= 0.25; P.mouthO.scale.y = 0.2 + talk * 0.9;
+  P.mouth.rotation.z = s.smile ? Math.PI * 1.1 : Math.PI * 0.1;
+}
+const DANIEL = person({top: '#2f4b6e', pants: '#26354b', hair: 'short', hairColor: '#2b221d',
+  extra: (hips, arms) => { const tb = box(0.5, 0.32, 0.22, M('#c9442f')); tb.position.set(0, -1.05, 0.05); arms[1].add(tb); DANIEL_TB = tb; }});
+var DANIEL_TB;
+const SARAH = person({top: '#7fc3e6', pants: '#7fc3e6', hair: 'bun', hairColor: '#5a3a28', skin: '#f3d0b0', shoe: '#e9e9ee', shadow: false,
+  extra: hips => { const card = box(0.16, 0.2, 0.02, B('#f4f4f4')); card.position.set(0.2, 1.0, 0.39); hips.add(card); }});
+const WILL = person({top: '#86aacb', gown: true, hair: 'white', skin: '#e4d3c6', white: true, shadow: false});
+const ROBERT = person({top: '#20252f', pants: '#1a1d25', hair: 'cap', skin: '#c99a76'});
+const PAT1 = person({top: '#86aacb', gown: true, hair: 'short', hairColor: '#555', skin: '#d8b496'});
+const PEOPLE = [DANIEL, SARAH, WILL, ROBERT, PAT1];
+const glowW = new THREE.PointLight('#a9c4ff', 0, 3.5, 2); scene.add(glowW);
+
+// ---------- sets (all share the origin; only one visible at a time)
+const SETS = {};
+function newSet(name) { const g = new THREE.Group(); g.visible = false; scene.add(g); SETS[name] = g; return g; }
+const floorTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+  x.fillStyle = '#9fb3ad'; x.fillRect(0, 0, 256, 256); x.strokeStyle = '#86998f'; x.lineWidth = 3;
+  for (let i = 0; i <= 256; i += 64) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, 256); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(256, i); x.stroke(); }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(6, 16); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+
+// WARD 7  (x -6..6, z -24..6) ; Bed 12 at (4, 0, -21)
+const WARD = newSet('ward');
+const FL = {};
+{
+  const g = WARD;
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(12, 32), new THREE.MeshLambertMaterial({map: floorTex})); fl.rotation.x = -Math.PI / 2; fl.position.z = -9; fl.receiveShadow = true; g.add(fl);
+  const wallM = M('#c9d8d0'), wallLow = M('#7fa69a');
+  for (const sx of [-1, 1]) {
+    g.add(sh(at(box(0.2, 3.8, 32, wallM), sx * 6, 1.9, -9)));
+    g.add(sh(at(box(0.22, 1.0, 32, wallLow), sx * 5.98, 0.5, -9)));
+  }
+  g.add(sh(at(box(12, 3.8, 0.2, wallM), 0, 1.9, -25)));
+  g.add(at(box(12, 0.2, 32, M('#e6ece8')), 0, 3.9, -9));
+  // ceiling panels
+  for (let z = 4; z > -24; z -= 5) { const p = box(1.6, 0.05, 1.0, B(z < -18 ? '#fff6d6' : '#f1f6ff')); p.position.set(0, 3.78, z); g.add(p); if (z < -18) FL.panel = p; }
+  // window at end wall
+  const win = box(3.2, 1.6, 0.05, B('#1d2b4a')); win.position.set(-2, 2.2, -24.88); g.add(win);
+  // beds
+  const bed = (x, z, ry) => {
+    const b = new THREE.Group();
+    b.add(sh(at(box(1.3, 0.5, 2.3, M('#e9eef2')), 0, 0.65, 0)));
+    b.add(sh(at(box(1.35, 0.1, 2.35, M('#8fa0ad')), 0, 0.38, 0)));
+    b.add(sh(at(box(1.2, 0.12, 0.6, M('#ffffff')), 0, 0.96, -0.8)));
+    b.add(sh(at(box(1.32, 0.9, 0.08, M('#b9c4cc')), 0, 0.9, -1.16)));
+    for (const lx of [-0.55, 0.55]) for (const lz of [-1, 1]) b.add(at(cyl(0.04, 0.04, 0.4, M('#6c7780')), lx, 0.2, lz));
+    const mon = new THREE.Group(); mon.add(at(cyl(0.03, 0.03, 1.6, M('#555')), 0, 0.8, 0));
+    mon.add(at(box(0.5, 0.38, 0.12, M('#2a2f36')), 0, 1.55, 0)); const scr = box(0.42, 0.3, 0.02, B('#0d2a1e')); scr.position.set(0, 1.55, 0.07); mon.add(scr);
+    mon.position.set(-0.95 * Math.sign(x) * -1, 0, -1.0); mon.rotation.y = -Math.sign(x) * 0.5; b.add(mon); b.userData.scr = scr;
+    // curtain rail + curtain
+    const cur = box(0.04, 2.2, 2.6, M('#9ec9d8', {transparent: true, opacity: 0.92})); cur.position.set(-0.85 * Math.sign(x) * -1 * -1, 1.9, 0); b.add(cur);
+    b.position.set(x, 0, z); b.rotation.y = ry; g.add(b); return b;
+  };
+  FL.beds = [];
+  for (let i = 0; i < 4; i++) { FL.beds.push(bed(-4, -1 - i * 5, Math.PI / 2)); FL.beds.push(bed(4, -1 - i * 5, -Math.PI / 2)); }
+  FL.bed12 = bed(4, -21, -Math.PI / 2); FL.bed12.children.forEach(c => { if (c.material && c.material.transparent) c.visible = false; });
+  // bed number plate
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.35), new THREE.MeshBasicMaterial({map: textTex('12', 128, 64, '#1f3c5c', '#ffffff', 'bold 44px Poppins')}));
+  plate.position.set(5.88, 2.2, -21); plate.rotation.y = -Math.PI / 2; g.add(plate);
+  // switch panel on right wall near end
+  g.add(at(box(0.36, 0.5, 0.06, M('#dfe3e6')), 1.4, 1.5, -24.85));
+  // nurse counter near entrance
+  g.add(sh(at(box(1.0, 1.1, 3.6, M('#d9cfc0')), -3.2, 0.55, 2.6)));
+  g.add(sh(at(box(1.2, 0.08, 3.8, M('#efe7da')), -3.2, 1.13, 2.6)));
+  g.add(sh(at(box(0.5, 0.36, 0.06, M('#2a2f36')), -3.4, 1.4, 1.8)));
+  for (let i = 0; i < 5; i++) g.add(sh(at(box(0.16, 0.12, 0.16, M(['#e85d5d', '#f2c14e', '#5db0e8', '#ffffff', '#7ed39a'][i])), -3.0, 1.23, 2.4 + i * 0.25)));
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.6), new THREE.MeshBasicMaterial({map: textTex('WARD 7', 256, 64, '#1f3c5c', '#ffffff', 'bold 40px Poppins')}));
+  sign.position.set(-5.88, 2.9, 2.6); sign.rotation.y = Math.PI / 2; g.add(sign);
+  // lights
+  g.add(new THREE.HemisphereLight('#c7d6ff', '#3a3a48', 0.55));
+  const key = new THREE.SpotLight('#e8f0ff', 55, 14, 0.9, 0.6, 1.2); key.position.set(-1.2, 3.7, 3.2); key.target.position.set(-2.2, 0, 2.6);
+  key.castShadow = true; key.shadow.mapSize.set(1024, 1024); g.add(key); g.add(key.target); FL.key = key;
+  const mid = new THREE.PointLight('#dfe8ff', 14, 14, 1.6); mid.position.set(0, 3.4, -8); g.add(mid); FL.mid = mid;
+  const end = new THREE.SpotLight('#fff0c8', 60, 12, 1.0, 0.5, 1.3); end.position.set(1.2, 3.7, -19.5); end.target.position.set(3, 0, -20.5);
+  end.castShadow = true; end.shadow.mapSize.set(1024, 1024); g.add(end); g.add(end.target); FL.end = end;
+  const night = new THREE.PointLight('#6f8cff', 6, 10, 1.8); night.position.set(-2, 2.4, -23.5); g.add(night); FL.night = night;
+}
+function wardLights(level, flick, t) {
+  const f = flick ? (Math.sin(t * 37) > 0.55 || Math.sin(t * 11.3) > 0.9 ? 0.15 : 1) : 1;
+  FL.key.intensity = 55 * level; FL.mid.intensity = 14 * level; FL.end.intensity = 60 * level * f;
+  FL.panel.material.color.set(level * f > 0.5 ? '#fff6d6' : '#3a3a44'); FL.night.intensity = 6 * Math.max(level, 0.35);
+  WARD.children.filter(c => c.isMesh && c.material.isMeshBasicMaterial && c !== FL.panel && c.geometry.parameters.height === 0.05).forEach(p => p.material.color.set(level > 0.5 ? '#f1f6ff' : '#30323c'));
+}
+function monitors(t, beepOn) { FL.beds.concat([FL.bed12]).forEach((b, i) => { const on = b === FL.bed12 ? beepOn : (i % 3 === 0); b.userData.scr.material.color.set(on ? (Math.sin(t * 6.3 + i) > 0.6 ? '#5dff9c' : '#1d6b45') : '#0d1a14'); }); }
+
+// CORRIDOR
+const CORR = newSet('corr');
+{
+  const g = CORR;
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(5, 40), new THREE.MeshLambertMaterial({map: floorTex})); fl.rotation.x = -Math.PI / 2; fl.position.z = -12; fl.receiveShadow = true; g.add(fl);
+  for (const sx of [-1, 1]) { g.add(sh(at(box(0.2, 3.4, 40, M('#cfdad6')), sx * 2.5, 1.7, -12))); g.add(at(box(0.22, 0.9, 40, M('#5f8c84')), sx * 2.48, 0.45, -12)); }
+  g.add(at(box(5, 0.2, 40, M('#e3e9e6')), 0, 3.5, -12));
+  for (let z = 6; z > -32; z -= 6) { g.add(at(box(1.2, 2.3, 0.08, M('#8aa1b8')), -2.42, 1.15, z)); g.add(at(box(1.2, 2.3, 0.08, M('#8aa1b8')), 2.42, 1.15, z - 3)); g.children.slice(-2).forEach(d => d.rotation.y = Math.PI / 2); }
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 0.5), new THREE.MeshBasicMaterial({map: textTex('WARD 7  →', 256, 56, '#1f3c5c', '#ffffff', 'bold 34px Poppins')}));
+  sg.position.set(0, 3.0, -14); g.add(sg);
+  for (let z = 4; z > -32; z -= 7) { const p = box(1.0, 0.05, 0.8, B('#eef3ff')); p.position.set(0, 3.38, z); g.add(p); }
+  g.add(new THREE.HemisphereLight('#c7d6ff', '#33333f', 0.6));
+  const s = new THREE.SpotLight('#e8f0ff', 45, 16, 0.8, 0.6, 1.3); s.position.set(0, 3.3, -2); s.target.position.set(0, 0, -6); s.castShadow = true; g.add(s); g.add(s.target);
+  const p2 = new THREE.PointLight('#dfe8ff', 10, 14, 1.6); p2.position.set(0, 3, -16); g.add(p2);
+}
+
+// EXTERIOR
+const EXT = newSet('ext');
+{
+  const g = EXT;
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), M('#26232f')); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f); }
+  const bld = sh(at(box(26, 18, 10, M('#5a5f78')), 0, 9, -30)); g.add(bld);
+  EXT.wins = [];
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 9; c++) {
+    const lit = (r * 7 + c * 3) % 5 !== 0;
+    const w = box(1.6, 1.4, 0.1, B(lit ? (c % 4 === 0 ? '#ffd79a' : '#dfe9ff') : '#1b1d29')); w.position.set(-10.4 + c * 2.6, 3 + r * 2.4, -24.95); g.add(w); EXT.wins.push(w);
+  }
+  const sg = new THREE.Mesh(new THREE.PlaneGeometry(9, 1.6), new THREE.MeshBasicMaterial({map: textTex('HOSPITAL', 512, 90, '#16324f', '#e9f3ff', 'bold 64px Poppins')})); sg.position.set(0, 17.2, -24.9); g.add(sg);
+  const hs = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1.6), new THREE.MeshBasicMaterial({map: textTex('H', 128, 128, '#2f7bff', '#ffffff', 'bold 96px Poppins')})); hs.position.set(-5.8, 17.2, -24.9); g.add(hs);
+  g.add(sh(at(box(6, 3.2, 3, M('#3d4258')), 0, 1.6, -23.4)));
+  g.add(at(box(4, 2.4, 0.1, B('#bfe0ff')), 0, 1.2, -21.85));
+  for (const x of [-12, 12]) { g.add(sh(at(cyl(0.12, 0.14, 6, M('#1c1a24')), x, 3, -12))); const L = new THREE.PointLight('#ffcf85', 30, 14, 1.6); L.position.set(x, 5.8, -12); g.add(L); g.add(at(box(0.6, 0.2, 0.4, B('#ffe2a8')), x, 6, -12)); }
+  g.add(new THREE.HemisphereLight('#6a5fa8', '#151220', 0.7));
+  const moon = new THREE.DirectionalLight('#9a8cff', 0.6); moon.position.set(-20, 30, 20); g.add(moon);
+}
+
+// MAINTENANCE ROOM
+const MAINT = newSet('maint');
+{
+  const g = MAINT;
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), M('#4f5560')); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f); }
+  g.add(sh(at(box(10, 3.6, 0.2, M('#7d8794')), 0, 1.8, -3)));
+  g.add(sh(at(box(0.2, 3.6, 10, M('#6f7986')), -3.5, 1.8, 0)));
+  const peg = box(3, 1.6, 0.05, M('#b38b5d')); peg.position.set(-0.5, 2.3, -2.88); g.add(peg);
+  for (let i = 0; i < 9; i++) g.add(at(box(0.08, 0.5 + (i % 3) * 0.15, 0.06, M(['#c9442f', '#e6b63d', '#888'][i % 3])), -1.8 + i * 0.32, 2.3, -2.82));
+  g.add(sh(at(box(2.6, 0.1, 1.2, M('#6b4f3a')), 0.6, 1.0, -1.8)));
+  for (const lx of [-0.6, 1.8]) g.add(at(box(0.08, 1.0, 1.1, M('#3b3b44')), lx, 0.5, -1.8));
+  const ph = new THREE.Group(); ph.add(sh(at(box(0.5, 0.12, 0.35, M('#e8e3d8')), 0, 0, 0)));
+  const hs = sh(at(box(0.5, 0.1, 0.12, M('#d8d2c4')), 0, 0.1, -0.08)); ph.add(hs); MAINT.handset = hs;
+  const led = box(0.06, 0.03, 0.03, B('#ff3333')); led.position.set(0.18, 0.07, 0.15); ph.add(led); MAINT.led = led;
+  ph.position.set(1.2, 1.11, -1.6); g.add(ph); MAINT.phone = ph;
+  g.add(sh(at(box(0.5, 0.35, 0.3, M('#c9442f')), -0.2, 1.23, -1.9)));
+  const chair = new THREE.Group(); chair.add(sh(at(box(0.7, 0.1, 0.7, M('#2a2d35')), 0, 0.55, 0))); chair.add(sh(at(box(0.7, 0.8, 0.1, M('#2a2d35')), 0, 1.0, 0.35))); chair.position.set(0.5, 0, -0.7); g.add(chair);
+  const lamp = new THREE.SpotLight('#ffcf85', 40, 7, 0.9, 0.6, 1.4); lamp.position.set(0.3, 3.3, -0.8); lamp.target.position.set(0.5, 0, -1.2); lamp.castShadow = true; g.add(lamp); g.add(lamp.target);
+  g.add(at(box(0.6, 0.06, 0.6, B('#ffe2a8')), 0.3, 3.45, -0.8));
+  g.add(new THREE.HemisphereLight('#8f9ccf', '#22222c', 0.45));
+}
+
+// RECORDS ROOM
+const REC = newSet('rec');
+{
+  const g = REC;
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), M('#5a5246')); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f); }
+  g.add(sh(at(box(14, 3.6, 0.2, M('#8b8170')), 0, 1.8, -5)));
+  const cols = ['#a8773e', '#c9a46a', '#8a5a2b', '#d9c49a', '#6f4a2a'];
+  for (let r = 0; r < 3; r++) {
+    const sx = -4 + r * 2.8;
+    const shelf = new THREE.Group();
+    for (let lv = 0; lv < 5; lv++) {
+      shelf.add(sh(at(box(0.6, 0.05, 4, M('#4a4036')), 0, 0.3 + lv * 0.55, 0)));
+      for (let i = 0; i < 12; i++) shelf.add(sh(at(box(0.35, 0.38, 0.06 + (i % 3) * 0.02, M(cols[(i + lv + r) % 5])), 0.05, 0.52 + lv * 0.55, -1.8 + i * 0.32)));
+    }
+    for (const z of [-2, 2]) shelf.add(at(box(0.62, 2.9, 0.06, M('#3f362d')), 0, 1.45, z));
+    shelf.position.set(sx, 0, -1.5); g.add(shelf);
+  }
+  g.add(sh(at(box(2.4, 0.1, 1.1, M('#5b4636')), 3.4, 0.95, 2.4)));
+  for (const lx of [2.4, 4.4]) g.add(at(box(0.08, 0.95, 1.0, M('#2e2a26')), lx, 0.47, 2.4));
+  const ph = new THREE.Group(); ph.add(sh(at(box(0.5, 0.12, 0.35, M('#e8e3d8')), 0, 0, 0))); const hs = sh(at(box(0.5, 0.1, 0.12, M('#d8d2c4')), 0, 0.1, -0.08)); ph.add(hs); REC.handset = hs;
+  ph.position.set(3.0, 1.06, 2.2); g.add(ph); REC.phone = ph;
+  const chair = new THREE.Group(); chair.add(sh(at(box(0.7, 0.1, 0.7, M('#3a3430')), 0, 0.55, 0))); chair.add(sh(at(box(0.7, 0.8, 0.1, M('#3a3430')), 0, 1.0, -0.35))); chair.position.set(3.4, 0, 3.4); g.add(chair);
+  const spk = new THREE.Group(); spk.add(at(cyl(0.35, 0.35, 0.12, M('#d9d9d9'), 24), 0, 0, 0)); const grill = cyl(0.28, 0.28, 0.02, M('#7a7a7a'), 24); grill.position.y = -0.07; spk.add(grill);
+  const sled = sph(0.05, B('#ff2a2a')); sled.position.set(0.25, -0.06, 0.2); spk.add(sled); REC.sled = sled;
+  spk.position.set(1.0, 3.45, 2.0); g.add(spk); REC.spk = spk;
+  const bulb = sph(0.12, B('#ffe8b0')); bulb.position.set(1.2, 3.0, 0.6); g.add(bulb);
+  const L = new THREE.SpotLight('#ffd89a', 45, 10, 1.1, 0.6, 1.4); L.position.set(1.2, 3.0, 0.6); L.target.position.set(1.5, 0, 1.5); L.castShadow = true; g.add(L); g.add(L.target); REC.L = L;
+  g.add(new THREE.HemisphereLight('#a89f8f', '#2a2622', 0.45));
+  const red = new THREE.PointLight('#ff3030', 0, 3, 2); red.position.set(1.0, 3.2, 2.2); g.add(red); REC.red = red;
+}
+
+// CCTV ROOM
+const CCTVR = newSet('cctvr');
+const noiseTex = (() => { const c = document.createElement('canvas'); c.width = 128; c.height = 96; const x = c.getContext('2d'); const t = new THREE.CanvasTexture(c);
+  t.update = s => { const id = x.createImageData(128, 96); for (let i = 0; i < id.data.length; i += 4) { const v = 60 + Math.random() * 70; id.data[i] = id.data[i + 1] = id.data[i + 2] = v; id.data[i + 3] = 255; } x.putImageData(id, 0, 0); t.needsUpdate = true; }; t.update(); return t; })();
+{
+  const g = CCTVR;
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), M('#3a3d46')); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f); }
+  g.add(sh(at(box(12, 3.6, 0.2, M('#4a4f5c')), 0, 1.8, -3)));
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    g.add(at(box(1.05, 0.75, 0.15, M('#15171c')), -1.65 + c * 1.1, 1.4 + r * 0.8, -2.85));
+    const s = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.65), new THREE.MeshBasicMaterial({map: noiseTex, color: '#cfe3d8'})); s.position.set(-1.65 + c * 1.1, 1.4 + r * 0.8, -2.77); g.add(s);
+  }
+  g.add(sh(at(box(4.6, 0.1, 1.0, M('#2b2e36')), 0, 0.95, -2.0)));
+  g.add(at(box(1.0, 0.05, 0.4, M('#111')), 0, 1.02, -1.8));
+  const glow = new THREE.PointLight('#b8ffd8', 16, 7, 1.6); glow.position.set(0, 2.2, -1.6); g.add(glow);
+  g.add(new THREE.HemisphereLight('#7d8db0', '#1c1c22', 0.35));
+  const top = new THREE.SpotLight('#dfe8ff', 18, 8, 0.8, 0.6, 1.4); top.position.set(0.5, 3.4, 0.5); top.target.position.set(0, 0, -1); top.castShadow = true; g.add(top); g.add(top.target);
+}
+
+// HOME (night, rain)
+const HOME = newSet('home');
+{
+  const g = HOME;
+  { const f = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), M('#5b4a3c')); f.rotation.x = -Math.PI / 2; f.receiveShadow = true; g.add(f); }
+  g.add(sh(at(box(12, 3.6, 0.2, M('#475066')), 0, 1.8, -3)));
+  const win = box(2.6, 1.8, 0.05, B('#16203a')); win.position.set(1.6, 2.0, -2.88); g.add(win); HOME.win = win;
+  g.add(at(box(2.8, 0.1, 0.1, M('#2a2e38')), 1.6, 1.05, -2.85)); g.add(at(box(0.08, 1.9, 0.08, M('#2a2e38')), 1.6, 2.0, -2.84));
+  const sofa = new THREE.Group(); sofa.add(sh(at(box(2.6, 0.45, 1.0, M('#6d3b47')), 0, 0.42, 0))); sofa.add(sh(at(box(2.6, 0.8, 0.25, M('#6d3b47')), 0, 0.85, -0.45)));
+  for (const sx of [-1.3, 1.3]) sofa.add(sh(at(box(0.25, 0.65, 1.0, M('#5c313c')), sx, 0.6, 0))); sofa.position.set(-1.0, 0, -1.6); g.add(sofa);
+  g.add(sh(at(box(1.2, 0.08, 0.7, M('#3e2f26')), -1.0, 0.45, -0.2)));
+  const ph = box(0.18, 0.02, 0.34, M('#111')); ph.position.set(-0.8, 0.5, -0.2); g.add(ph); HOME.phone = ph;
+  const scr = box(0.15, 0.005, 0.3, B('#111')); scr.position.set(-0.8, 0.512, -0.2); g.add(scr); HOME.scr = scr;
+  const lamp = new THREE.PointLight('#ffb36b', 10, 6, 1.6); lamp.position.set(-2.6, 1.6, -1.2); g.add(lamp);
+  g.add(at(cyl(0.25, 0.35, 0.4, B('#ffd9a8')), -2.6, 1.6, -1.2));
+  g.add(new THREE.HemisphereLight('#6a78b0', '#1c1820', 0.45));
+  const cool = new THREE.SpotLight('#7f96ff', 20, 8, 0.7, 0.8, 1.4); cool.position.set(1.6, 2.4, -2.4); cool.target.position.set(-0.5, 0, -0.5); cool.castShadow = true; g.add(cool); g.add(cool.target);
+}
+
+function showSet(name) { for (const k in SETS) SETS[k].visible = k === name; }
+const BGC = {ward: '#141822', corr: '#141822', ext: '#1b1630', maint: '#121216', rec: '#16120e', cctvr: '#0d0f12', home: '#0f0f16'};
+
+// ---------- 2D overlay helpers
+function rr(x, y, w, h, r) { o.beginPath(); o.moveTo(x + r, y); o.arcTo(x + w, y, x + w, y + h, r); o.arcTo(x + w, y + h, x, y + h, r); o.arcTo(x, y + h, x, y, r); o.arcTo(x, y, x + w, y, r); o.closePath(); }
+function dim(a) { o.fillStyle = `rgba(5,6,12,${a})`; o.fillRect(0, 0, W, H); }
+function drawWatch(t, d, S) {
+  dim(0.55);
+  const cx = W / 2, cy = 900, k = ease(t / 0.6);
+  o.save(); o.translate(cx, cy); o.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k);
+  o.fillStyle = '#2b2a30'; rr(-150, -430, 300, 860, 60); o.fill();
+  o.fillStyle = '#3a3942'; rr(-230, -230, 460, 460, 90); o.fill();
+  o.fillStyle = '#0c1410'; rr(-195, -195, 390, 390, 70); o.fill();
+  const second = S.lines[1] ? t >= S.lines[1].s : false;
+  o.fillStyle = second ? '#ff4a4a' : '#7dffb0'; o.font = 'bold 150px "DejaVu Sans Mono", monospace'; o.textAlign = 'center'; o.textBaseline = 'middle';
+  o.shadowColor = o.fillStyle; o.shadowBlur = 30; o.fillText(second ? '2:17' : '2:16', 0, -10); o.shadowBlur = 0;
+  o.font = '600 40px Poppins'; o.fillStyle = 'rgba(160,255,200,0.6)'; o.fillText('AM', 0, 110);
+  o.restore();
+}
+function drawPhoneDisplay(t) {
+  dim(0.6); const k = ease(t / 0.5);
+  o.save(); o.translate(W / 2, 860); o.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k);
+  o.fillStyle = '#d8d2c4'; rr(-380, -260, 760, 520, 40); o.fill();
+  o.fillStyle = '#7f9a6a'; rr(-320, -200, 640, 260, 20); o.fill();
+  o.fillStyle = '#1d2a16'; o.font = 'bold 54px "DejaVu Sans Mono", monospace'; o.textAlign = 'center';
+  o.fillText('INTERNAL CALL', 0, -120); o.fillText('WARD 7 · EXT 712', 0, -40); o.font = 'bold 44px "DejaVu Sans Mono"'; o.fillText('02:17 AM', 0, 30);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 4; c++) { o.fillStyle = '#efe9dc'; rr(-300 + c * 160, 110 + r * 70, 120, 50, 10); o.fill(); }
+  if (Math.sin(t * 8) > 0) { o.fillStyle = '#ff3333'; o.beginPath(); o.arc(320, -230, 14, 0, 7); o.fill(); }
+  o.restore();
+}
+function drawFile(t, d, S) {
+  dim(0.62); const k = ease(t / 0.6);
+  o.save(); o.translate(W / 2, 900 + (1 - k) * 200); o.rotate(-0.04);
+  o.fillStyle = '#9c6b3a'; rr(-420, -560, 840, 1120, 18); o.fill();
+  o.fillStyle = '#b07a43'; rr(-420, -600, 300, 80, 14); o.fill();
+  o.fillStyle = '#f2ead8'; rr(-370, -500, 740, 1000, 8); o.fill();
+  o.fillStyle = '#2a2420'; o.textAlign = 'left'; o.font = 'bold 46px "DejaVu Serif", serif'; o.fillText('PATIENT RECORD', -330, -410);
+  o.fillStyle = '#7a1f1f'; o.font = 'bold 40px "DejaVu Sans Mono"'; o.save(); o.translate(170, -400); o.rotate(-0.18); o.strokeStyle = '#7a1f1f'; o.lineWidth = 5; o.strokeRect(-150, -45, 300, 80); o.fillText('DECEASED', -130, 10); o.restore();
+  o.fillStyle = '#2a2420'; o.font = '34px "DejaVu Sans Mono"';
+  const rows = ['NAME:  WILSON, WILLIAM', 'AGE:   72', 'DX:    HEART FAILURE', 'WARD:  7     BED: 12', 'TIME OF DEATH: 02:17'];
+  rows.forEach((r, i) => o.fillText(r, -330, -290 + i * 66));
+  if (S.lines[1] && t > S.lines[1].s) { o.font = 'italic 32px "DejaVu Serif"'; o.fillStyle = '#3c3530'; o.fillText('Note: Pt repeatedly asked staff', -330, 90); o.fillText('to call his daughter.', -330, 140); }
+  if (S.lines[2] && t > S.lines[2].s) {
+    o.font = 'bold 36px "DejaVu Sans Mono"'; o.fillStyle = '#2a2420'; o.fillText('NEXT OF KIN:', -330, 260);
+    const a = ease((t - S.lines[2].s) / 0.4); o.fillStyle = `rgba(255,214,64,${0.55 * a})`; o.fillRect(-340, 290, 560, 70);
+    o.fillStyle = '#2a2420'; o.font = 'bold 44px "DejaVu Sans Mono"'; o.fillText('SARAH WILSON', -330, 340);
+  }
+  o.restore();
+}
+function drawPhoto(t, d, S) {
+  dim(0.6);
+  const back = S.lines[1] && t > S.lines[1].s - 0.2; const k = ease(t / 0.6);
+  const flip = S.lines[1] ? Math.min(1, Math.max(0, (t - S.lines[1].s + 0.2) / 0.5)) : 0;
+  const sx = Math.abs(Math.cos(flip * Math.PI));
+  o.save(); o.translate(W / 2, 920); o.rotate(0.05); o.scale(sx * (0.9 + 0.1 * k), 0.9 + 0.1 * k);
+  o.fillStyle = '#f3ecdc'; rr(-330, -400, 660, 780, 10); o.fill();
+  if (flip < 0.5) {
+    const g = o.createLinearGradient(0, -340, 0, 220); g.addColorStop(0, '#c9a77a'); g.addColorStop(1, '#8a6a48'); o.fillStyle = g; o.fillRect(-280, -350, 560, 560);
+    // old man
+    o.fillStyle = '#6b5440'; o.fillRect(-170, -40, 190, 250); o.fillStyle = '#e2c9a6'; o.beginPath(); o.arc(-75, -110, 70, 0, 7); o.fill();
+    o.fillStyle = '#efe6d6'; o.beginPath(); o.arc(-75, -150, 60, Math.PI, 0); o.fill();
+    o.fillStyle = '#2a2018'; o.fillRect(-100, -118, 12, 16); o.fillRect(-62, -118, 12, 16); o.fillRect(-96, -82, 44, 6);
+    // girl
+    o.fillStyle = '#b5526a'; o.fillRect(40, 40, 140, 170); o.fillStyle = '#e8cfae'; o.beginPath(); o.arc(110, -10, 55, 0, 7); o.fill();
+    o.fillStyle = '#5a3a28'; o.beginPath(); o.arc(110, -30, 52, Math.PI, 0); o.fill(); o.beginPath(); o.arc(160, -10, 22, 0, 7); o.fill();
+    o.fillStyle = '#2a2018'; o.fillRect(88, -18, 10, 13); o.fillRect(122, -18, 10, 13); o.beginPath(); o.arc(110, 12, 14, 0, Math.PI); o.stroke();
+    o.fillStyle = 'rgba(90,60,30,0.25)'; o.fillRect(-280, -350, 560, 560);
+  } else {
+    o.scale(-1, 1); o.scale(-1, 1);
+    o.fillStyle = '#2a2a6a'; o.font = 'italic 54px "DejaVu Serif", serif'; o.textAlign = 'center';
+    o.fillText('For Sarah.', 0, -60); o.fillText('Dad is always', 0, 40); o.fillText('waiting.', 0, 120);
+  }
+  o.restore();
+}
+function cctvFilter(label, t, zoom) {
+  const id = o.getImageData(0, 0, W, H); const dd = id.data;
+  for (let i = 0; i < dd.length; i += 4) { let v = dd[i] * 0.3 + dd[i + 1] * 0.59 + dd[i + 2] * 0.11; v = Math.min(255, (v - 20) * 1.35 + (Math.random() - 0.5) * 26); dd[i] = v * 0.92; dd[i + 1] = v; dd[i + 2] = v * 0.94; }
+  o.putImageData(id, 0, 0);
+  o.fillStyle = 'rgba(0,0,0,0.18)'; for (let y = 0; y < H; y += 6) o.fillRect(0, y, W, 2);
+  o.fillStyle = '#ffffff'; o.font = 'bold 44px "DejaVu Sans Mono"'; o.textAlign = 'left';
+  const secs = 17 * 60 + Math.floor(t * (zoom ? 1 : 24)); const mm = Math.floor(secs / 60) % 60, ss = secs % 60;
+  o.fillText(label, 50, 120); o.fillText(`02:${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`, 50, 180);
+  if (Math.sin(t * 6) > 0) { o.fillStyle = '#ff2a2a'; o.beginPath(); o.arc(W - 120, 110, 18, 0, 7); o.fill(); o.fillStyle = '#fff'; o.fillText('REC', W - 95 + 10, 125); }
+  if (zoom) { o.strokeStyle = 'rgba(255,255,255,0.8)'; o.lineWidth = 4; const s = 120; o.strokeRect(W / 2 - s * 2.2, H / 2 - s * 3, s * 4.4, s * 6); o.fillText(`ZOOM x${zoom}`, 50, 240); }
+}
+
+// ---------- shots
+const P = V; // alias
+const SH = {};
+const speaking = (S, t, who) => S.lines.some(l => l.spk === who || (who === 'D' && l.spk === 'D')) && S.lines.some(l => (l.spk === who) && t >= l.s && t <= l.e);
+const talk = (S, t, ...who) => S.lines.some(l => who.includes(l.spk) && t >= l.s && t <= l.e);
+const lineK = (S, i, t, dur = 0.6) => S.lines[i] ? ease((t - S.lines[i].s) / dur) : 0;
+let ACTIVE = null;
+
+SH.ext = (t, d) => { showSet('ext'); camMove(P(0, 1.6, 38), P(0, 4.0, 14), P(0, 6, -20), P(0, 9, -25), ease(t / d), 46);
+  const w = EXT.wins[40]; w.material.color.set(Math.sin(t * 13) > 0.3 ? '#ffd79a' : '#1b1d29'); };
+SH.corridor_walk = (t, d) => { showSet('corr'); const z = 4 - t * 1.25;
+  pose(DANIEL, {t, x: 0, z, ry: Math.PI, walk: 1});
+  camMove(P(0.8, 2.6, z - 5.6), P(0.8, 2.6, z - 5.6), P(0, 1.7, z + 2), P(0, 1.7, z + 2), 0, 42); };
+function counterBase(t) { showSet('ward'); wardLights(1, false, t); monitors(t, false); }
+function counterShot(t, d, S, sarahMood = 0, danielMood = 0) {
+  counterBase(t);
+  pose(SARAH, {t, x: -4.2, z: 2.6, ry: Math.PI / 2, talk: talk(S, t, 'S'), worry: sarahMood, blinks: [1.3, 4.1, 7.2], bob: true, armR: talk(S, t, 'S') ? 0 : 0.6 + 0.2 * Math.sin(t * 3)});
+  pose(DANIEL, {t, x: -1.6, z: 2.5, ry: -Math.PI / 2, talk: talk(S, t, 'D'), worry: danielMood, blinks: [2.0, 5.5], bob: true});
+  const cur = S.lines.findIndex(l => t >= l.s - 0.15 && t <= l.e + 0.3);
+  const who = cur >= 0 ? S.lines[cur].spk : 'S';
+  const s = (t % 50) * 0.02;
+  if (who === 'S') camMove(P(0.2, 2.35, 3.9), P(0.1, 2.35, 3.8), P(-4.2, 2.05, 2.55), P(-4.2, 2.05, 2.55), ease(s), 34);
+  else camMove(P(-4.6, 2.35, 1.0), P(-4.5, 2.35, 1.1), P(-1.6, 2.05, 2.5), P(-1.6, 2.05, 2.5), ease(s), 34);
+}
+SH.counter = (t, d, S) => counterShot(t, d, S, 0, 0);
+SH.ward_walk = (t, d, S) => { showSet('ward'); wardLights(1, true, t); monitors(t, false);
+  const z = 1 - t * 1.5; pose(DANIEL, {t, x: 0.6, z, ry: Math.PI, walk: 1});
+  pose(PAT1, {t, x: -4, z: -6, ry: Math.PI / 2, lying: true, closed: true});
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: true, vis: true}); WILL.g.position.x = 4.05; // hidden in plain sight (far, dim)
+  camMove(P(-1.2, 3.0, z + 5.5), P(-1.2, 3.0, z + 5.5), P(0.8, 1.4, z - 8), P(0.8, 1.4, z - 8), 0, 44); };
+SH.switch = (t, d, S) => { showSet('ward'); wardLights(1, true, t); const beep = t > (S.sfx_beep || S.lines[0].s + 1.2); monitors(t, beep);
+  const turn = ease((t - (S.lines[0].e)) / 0.8);
+  pose(DANIEL, {t, x: 1.4, z: -24.0, ry: Math.PI - turn * 1.9, armR: 1.7 * (1 - turn), worry: turn});
+  pose(WILL, {vis: false}); pose(PAT1, {t, x: -4, z: -6, ry: Math.PI / 2, lying: true, closed: true});
+  camMove(P(-1.6, 2.4, -19.6), P(-1.2, 2.3, -20.4), P(1.6, 1.8, -24.0), P(1.8, 1.8, -23.8), ease(t / d), 40); };
+SH.bed_reveal = (t, d, S) => { showSet('ward'); wardLights(1, true, t); monitors(t, true);
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: true}); glowW.position.set(3.5, 1.8, -20); glowW.intensity = 3;
+  const k = ease(t / d), w = ease(t / 3);
+  pose(DANIEL, {t, x: lerp(1.5, 3.8, w), z: lerp(-23.8, -22.4, w), ry: t < 3 ? Math.PI / 2 : 0.1, hp: t > 3 ? 0.35 : 0, walk: t < 3 ? 0.6 : 0, worry: 0.6, talk: talk(S, t, 'D')});
+  camMove(P(0.6, 2.9, -17.6), P(1.5, 2.6, -18.6), P(4.0, 1.6, -21.6), P(4.2, 1.7, -21.6), k, 40); };
+SH.old_close = (t, d, S) => { showSet('ward'); wardLights(0.75, true, t); monitors(t, true);
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: t < 0.9, worry: 0.9, talk: talk(S, t, 'W'), blinks: [3.4]}); glowW.position.set(3.0, 1.6, -21); glowW.intensity = 4;
+  camMove(P(2.6, 3.5, -21.0), P(2.9, 3.2, -21.0), P(4.8, 1.4, -21.0), P(4.8, 1.4, -21.0), ease(t / d), 44); };
+SH.turn_sarah = (t, d, S) => { showSet('ward'); wardLights(1, true, t); monitors(t, true);
+  const tk = ease((t - 0.2) / 0.7);
+  pose(DANIEL, {t, x: 3.8, z: -22.4, ry: 0.1 - tk * 0.5, hp: 0.35 * (1 - tk), talk: talk(S, t, 'D'), worry: 0.5});
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: true}); glowW.intensity = 2;
+  camMove(P(2.4, 2.6, -17.8), P(2.5, 2.6, -18.3), P(3.8, 2.3, -22.4), P(3.8, 2.3, -22.4), ease(t / d), 36); };
+SH.bed_empty = (t, d, S) => { showSet('ward'); wardLights(1, true, t); monitors(t, false); glowW.intensity = 0;
+  pose(DANIEL, {t, x: 3.8, z: -22.4, ry: 0.1, hp: 0.4, worry: 1, blinks: [2.5]});
+  camMove(P(0.8, 2.7, -17.8), P(1.8, 2.4, -19.0), P(4.0, 1.2, -21.3), P(4.1, 1.2, -21.3), ease(t / d), 40); };
+SH.counter2 = (t, d, S) => counterShot(t, d, S, 0.7, 0.9);
+SH.watch = (t, d, S) => { showSet('ward'); wardLights(0.6, true, t); monitors(t, false); pose(DANIEL, {vis: false}); pose(SARAH, {vis: false});
+  camMove(P(0, 1.8, -10), P(0, 1.8, -12), P(3, 1, -21), P(3, 1, -21), ease(t / d), 50); ACTIVE.draw2d = (tt, dd, SS) => drawWatch(tt, dd, SS); };
+SH.endcard = (t, d, S) => { showSet('ward'); wardLights(0.4, true, t); monitors(t, false);
+  [DANIEL, SARAH, PAT1, ROBERT].forEach(p => pose(p, {vis: false}));
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, sit: true, sitH: 1.0, vis: S.card && S.card.startsWith('TO BE') && S.card.endsWith('3')});
+  camMove(P(1.5, 2.0, -12), P(2.5, 1.8, -15), P(4, 1.4, -21), P(4, 1.4, -21), ease(t / d), 40);
+  ACTIVE.draw2d = (tt, dd, SS) => {
+    dim(0.45); const parts = SS.card.split('|'); const a = ease(tt / 0.5);
+    o.save(); o.globalAlpha = a; o.textAlign = 'center';
+    o.font = '800 96px Montserrat, Poppins'; o.fillStyle = '#ffffff'; o.shadowColor = 'rgba(150,130,255,0.7)'; o.shadowBlur = 40;
+    o.fillText(parts[0], W / 2, 860); o.shadowBlur = 0;
+    o.font = '700 70px Poppins'; o.fillStyle = '#ffd23f'; if (parts[1]) o.fillText(parts[1], W / 2, 980);
+    o.font = '600 56px Poppins'; o.fillStyle = '#ff6b6b'; if (parts[2]) o.fillText(parts[2], W / 2, 1080);
+    o.font = '500 40px Poppins'; o.fillStyle = 'rgba(230,225,255,0.8)'; o.fillText('SOMEONE WAS THERE', W / 2, 1300);
+    o.restore(); };
+};
+// --- EP2
+SH.maint = (t, d, S) => { showSet('maint'); [SARAH, WILL, PAT1, ROBERT].forEach(p => pose(p, {vis: false}));
+  const ring = S.lines[1] && t > S.lines[1].s + 0.4; MAINT.handset.position.y = 0.1 + (ring ? Math.abs(Math.sin(t * 40)) * 0.02 : 0); MAINT.led.material.color.set(ring && Math.sin(t * 10) > 0 ? '#ff3333' : '#401010');
+  pose(DANIEL, {t, x: 0.5, z: -0.7, ry: Math.PI, sit: true, hp: ring ? 0 : 0.35, worry: ring ? 0.5 : 0.2, closed: !ring && t < 3, hy: ring ? -0.4 : 0});
+  camMove(P(3.4, 2.6, 2.6), P(3.0, 2.4, 2.0), P(0.6, 1.6, -1.2), P(0.7, 1.6, -1.3), ease(t / d), 42); };
+SH.maint_phone = (t, d, S) => { showSet('maint'); MAINT.handset.visible = false; MAINT.led.material.color.set('#ff3333');
+  const stand = S.lines[3] ? ease((t - S.lines[3].s + 0.3) / 0.5) : 0;
+  pose(DANIEL, {t, x: 0.5, z: -0.7 - stand * 0.3, ry: Math.PI, sit: stand < 0.5, phoneR: true, talk: talk(S, t, 'D'), worry: 0.4 + 0.6 * ease(t / d), blinks: [1.5]});
+  camMove(P(1.3, 2.5, -2.6), P(1.2, 2.5, -2.5), P(0.5, 1.95 + stand * 0.5, -0.7), P(0.5, 2.0 + stand * 0.5, -0.7), ease(t / d), 46); };
+SH.phone_display = (t, d) => { showSet('maint'); pose(DANIEL, {vis: false}); MAINT.handset.visible = true;
+  camMove(P(1.2, 1.6, -1.0), P(1.2, 1.5, -1.2), P(1.2, 1.1, -1.6), P(1.2, 1.1, -1.6), 0, 40); ACTIVE.draw2d = (tt) => drawPhoneDisplay(tt); };
+SH.counter3 = (t, d, S) => { counterShot(t, d, S, 0.8, 0.6); if (S.lines[1] && t > S.lines[1].e) SARAH.g.rotation.y = Math.PI / 2 + ease((t - S.lines[1].e) / 0.6) * Math.PI / 2; };
+SH.records = (t, d) => { showSet('rec'); [WILL, PAT1, ROBERT].forEach(p => pose(p, {vis: false})); MAINT.handset.visible = true;
+  const z = 5 - t * 0.9;
+  pose(SARAH, {t, x: -2.6, z: z - 1.4, ry: Math.PI, walk: 1}); pose(DANIEL, {t, x: -2.2, z, ry: Math.PI, walk: 1});
+  camMove(P(-1.6, 2.6, z - 6.0), P(-1.6, 2.6, z - 6.0), P(-2.4, 1.9, z), P(-2.4, 1.9, z), 0, 44); };
+SH.file = (t, d, S) => { showSet('rec'); pose(SARAH, {t, x: -2.4, z: 0.6, ry: -Math.PI / 2, floor: false}); pose(DANIEL, {vis: false});
+  camMove(P(-0.2, 2.4, 2.8), P(-0.2, 2.4, 2.8), P(-2.4, 1.2, 0.2), P(-2.4, 1.2, 0.2), 0, 44); ACTIVE.draw2d = (tt, dd, SS) => drawFile(tt, dd, SS); };
+SH.sarah_sit = (t, d, S) => { showSet('rec');
+  pose(SARAH, {t, x: 3.4, z: 3.4, ry: Math.PI, sit: true, hp: 0.35, worry: 1, closed: S.lines[2] && t > S.lines[2].s, talk: false});
+  pose(DANIEL, {t, x: 2.0, z: 4.6, ry: Math.PI * 0.75, talk: talk(S, t, 'D'), worry: 0.7});
+  camMove(P(2.5, 2.4, 1.1), P(2.7, 2.35, 1.4), P(3.3, 1.85, 3.4), P(3.35, 1.85, 3.45), ease(t / d), 44); };
+SH.records_phone = (t, d, S) => { showSet('rec');
+  const pick = S.lines[0] ? t > S.lines[0].s - 0.5 : false; const drop = S.lines[2] ? t > S.lines[2].s + 0.6 : false;
+  REC.handset.visible = !pick || drop; if (drop) { REC.handset.position.set(0.2, -0.95 + 0.0, 0.5); REC.handset.rotation.z = 1.2; } else { REC.handset.position.set(0, 0.1 + (!pick ? Math.abs(Math.sin(t * 40)) * 0.02 : 0), -0.08); REC.handset.rotation.z = 0; }
+  pose(SARAH, {t, x: 3.4, z: 3.4, ry: Math.PI, sit: true, phoneR: pick && !drop, worry: pick ? 1 : 0.6, talk: talk(S, t, 'S'), hp: drop ? 0.4 : 0});
+  pose(DANIEL, {t, x: 2.0, z: 4.6, ry: Math.PI * 0.75, worry: 0.8});
+  const shake = pick && !drop ? 0.004 * Math.sin(t * 50) : 0;
+  camMove(P(3.8, 2.45, 0.9), P(3.7, 2.4, 1.2), P(3.4 + shake, 1.95, 3.4), P(3.4 + shake, 2.0, 3.4), ease(t / d), 40); };
+SH.pa = (t, d) => { showSet('rec'); pose(SARAH, {vis: false}); pose(DANIEL, {vis: false}); REC.red.intensity = 0.8 + 0.5 * Math.sin(t * 9); REC.sled.material.color.set(Math.sin(t * 9) > 0 ? '#ff2a2a' : '#501010');
+  camMove(P(1.8, 1.5, 5.4), P(1.5, 1.9, 4.6), P(1.0, 3.4, 2.0), P(1.0, 3.4, 2.0), ease(t / d), 34); };
+SH.sarah_close = (t, d, S) => { showSet('rec'); REC.red.intensity = 2;
+  pose(SARAH, {t, x: 2.6, z: 2.6, ry: Math.PI * 0.15, worry: 1, talk: talk(S, t, 'S'), blinks: [0.4, 2.8]}); pose(DANIEL, {vis: false});
+  camMove(P(3.0, 2.55, 5.4), P(2.95, 2.55, 5.0), P(2.6, 2.4, 2.6), P(2.6, 2.4, 2.6), ease(t / d), 32); };
+SH.ward_walk2 = (t, d) => { showSet('ward'); wardLights(1, true, t); monitors(t, false); REC.red.intensity = 0;
+  const z = 2 - t * 1.4; pose(DANIEL, {t, x: 0.9, z, ry: Math.PI, walk: 1}); pose(SARAH, {t, x: -0.4, z: z - 0.4, ry: Math.PI, walk: 1});
+  pose(WILL, {vis: false}); pose(PAT1, {t, x: -4, z: -6, ry: Math.PI / 2, lying: true, closed: true});
+  camMove(P(0.3, 2.7, z - 6.5), P(0.3, 2.7, z - 6.5), P(0.3, 1.9, z), P(0.3, 1.9, z), 0, 42); };
+SH.bed_sitting = (t, d, S) => { showSet('ward'); wardLights(0.8, true, t); monitors(t, true); [DANIEL, SARAH].forEach(p => pose(p, {vis: false}));
+  const turn = ease((t - 2.0) / 1.0);
+  pose(WILL, {t, x: 4.1, z: -21, ry: -Math.PI / 2 + turn * 0.95, sit: true, sitH: 1.05, worry: 0.6, hy: turn * 0.3}); glowW.position.set(3.2, 2.0, -20.5); glowW.intensity = 5;
+  camMove(P(1.0, 2.0, -14.5), P(2.1, 1.9, -18.0), P(4, 1.9, -21), P(4, 2.0, -21), ease(t / d), 40); };
+// --- EP3
+SH.reunion = (t, d, S) => { showSet('ward'); wardLights(0.85, true, t); monitors(t, true);
+  pose(WILL, {t, x: 4.1, z: -21, ry: -Math.PI * 0.2, sit: true, sitH: 1.05, worry: 0.4, smile: talk(S, t, 'W') ? false : true, talk: talk(S, t, 'W'), blinks: [2.2]});
+  glowW.position.set(3.2, 2.2, -20); glowW.intensity = 2;
+  pose(SARAH, {t, x: 1.6, z: -18.5, ry: Math.PI * 0.8, worry: 1, talk: talk(S, t, 'S')});
+  pose(DANIEL, {t, x: 0.6, z: -17.6, ry: Math.PI * 0.8, worry: 0.8});
+  const wspk = talk(S, t, 'W'), sspk = talk(S, t, 'S');
+  if (sspk) camMove(P(2.6, 2.1, -20.3), P(2.6, 2.1, -20.2), P(1.6, 1.95, -18.5), P(1.6, 1.95, -18.5), 0, 32);
+  else if (wspk) camMove(P(1.8, 2.5, -18.4), P(1.9, 2.5, -18.5), P(4.05, 2.35, -21), P(4.05, 2.35, -21), 0, 40);
+  else camMove(P(-0.4, 2.2, -15.0), P(0.0, 2.2, -15.8), P(3.0, 1.8, -20.5), P(3.0, 1.8, -20.5), ease(t / d), 40); };
+SH.sarah_walks = (t, d, S) => { showSet('ward'); wardLights(0.85, true, t); monitors(t, true);
+  const w = ease((t - 0.6) / (d - 0.6));
+  pose(WILL, {t, x: 4.1, z: -21, ry: -Math.PI * 0.2, sit: true, sitH: 1.05, smile: true, reach: 1}); glowW.intensity = 6;
+  pose(SARAH, {t, x: lerp(1.6, 3.2, w), z: lerp(-18.5, -20.4, w), ry: Math.PI * 0.8, walk: w < 1 ? 0.6 : 0, worry: 1});
+  pose(DANIEL, {t, x: 0.1, z: -18.6, ry: Math.PI * 0.75, reach: ease(t / 0.5) * 0.8, talk: talk(S, t, 'D'), worry: 1});
+  camMove(P(1.0, 2.8, -15.0), P(1.4, 2.7, -15.8), P(2.8, 1.8, -20.2), P(3.0, 1.8, -20.4), ease(t / d), 42); };
+SH.blackout = (t, d, S) => { showSet('ward'); const off = t > 0.35; const fl = !off ? 1 : 0;
+  wardLights(fl ? 0.85 : 0.0, false, t); FL.night.intensity = off ? 1.2 : 6; monitors(t, false);
+  pose(WILL, {t, x: 4.1, z: -21, ry: -Math.PI * 0.2, sit: true, sitH: 1.05, vis: S.lines[2] ? t > S.lines[2].s - 0.4 : false, talk: talk(S, t, 'W'), smile: true});
+  glowW.position.set(3.4, 2.4, -20.4); glowW.intensity = S.lines[2] && t > S.lines[2].s - 0.4 ? 3 : 0;
+  pose(SARAH, {t, x: 3.2, z: -20.4, ry: Math.PI * 0.8, worry: 1, vis: !off}); pose(DANIEL, {t, x: 0.6, z: -17.6, ry: Math.PI * 0.8, worry: 1});
+  camMove(P(0.0, 2.2, -15.0), P(0.4, 2.1, -16.0), P(3.2, 1.7, -20.4), P(3.2, 1.7, -20.4), ease(t / d), 40);
+  ACTIVE.post = () => { if (off) { o.fillStyle = 'rgba(0,0,8,0.55)'; o.fillRect(0, 0, W, H); } }; };
+SH.lights_back = (t, d) => { showSet('ward'); const on = t > 0.5 || Math.sin(t * 60) > 0.3; wardLights(on ? 1 : 0.05, true, t); monitors(t, false); glowW.intensity = 0;
+  pose(WILL, {vis: false}); pose(SARAH, {t, x: 3.0, z: -19.8, ry: Math.PI * 0.6, floor: true, worry: 1, closed: true, hp: 0.3});
+  pose(DANIEL, {t, x: 1.2, z: -18.0, ry: Math.PI * 0.8, worry: 1});
+  camMove(P(0.4, 2.6, -14.8), P(1.4, 2.3, -16.8), P(4, 1.0, -21), P(4, 1.0, -21), ease(t / d), 40); };
+SH.photo = (t, d, S) => { showSet('ward'); wardLights(0.7, false, t); [WILL, SARAH, DANIEL].forEach(p => pose(p, {vis: false}));
+  camMove(P(3.2, 2.2, -19.5), P(3.2, 2.2, -19.5), P(4, 1.0, -21.6), P(4, 1.0, -21.6), 0, 40); ACTIVE.draw2d = (tt, dd, SS) => drawPhoto(tt, dd, SS); };
+SH.cctv_room = (t, d) => { showSet('cctvr'); noiseTex.update(); [WILL, SARAH, PAT1].forEach(p => pose(p, {vis: false}));
+  pose(ROBERT, {t, x: -0.2, z: -1.0, ry: Math.PI, sit: true, armR: 0.8, armL: 0.8});
+  pose(DANIEL, {t, x: 0.9, z: -0.3, ry: Math.PI * 1.05, worry: 0.7});
+  camMove(P(-3.2, 2.9, 1.8), P(-2.8, 2.8, 1.3), P(0.2, 1.9, -2.2), P(0.2, 1.9, -2.4), ease(t / d), 44); };
+SH.cctv1 = (t, d, S) => { showSet('ward'); wardLights(1, false, t); monitors(t, false); [WILL, SARAH, ROBERT].forEach(p => pose(p, {vis: false}));
+  const z = Math.max(-18.6, 2 - t * 3.2); const stand = z <= -18.6;
+  pose(DANIEL, {t: t * 3, x: stand ? 3.2 : 1.0, z, ry: stand ? Math.PI * 0.95 : Math.PI, walk: stand ? 0 : 1, talk: stand && Math.sin(t * 0.9) > -0.2});
+  camMove(P(-5.2, 3.6, -9), P(-5.2, 3.6, -9), P(1.5, 0.6, -17), P(1.5, 0.6, -17), 0, 60);
+  ACTIVE.post = (tt) => cctvFilter('CAM 03 · WARD 7', tt, 0); };
+SH.cctv2 = (t, d, S) => { showSet('ward'); wardLights(1, false, t); monitors(t, false); [SARAH, ROBERT].forEach(p => pose(p, {vis: false}));
+  const z = 2.5 - Math.min(t, 6) * 0.9; const appear = S.lines[0] ? ease((t - (S.lines[0].s + 2.6)) / 0.6) : 0;
+  pose(DANIEL, {t, x: 0.4, z, ry: Math.PI, walk: t < 6 ? 1 : 0});
+  pose(WILL, {t, x: 0.0, z: z + 1.4, ry: Math.PI, vis: appear > 0.05}); glowW.intensity = 0;
+  const zoomK = S.lines[1] ? ease((t - S.lines[1].s) / 1.2) : 0;
+  camMove(P(0, 3.6, 6.4), P(0, 3.6, 6.4), P(0, 0.6, -3), P(0.1, 0.8, z + 0.8), zoomK, lerp(62, 24, zoomK));
+  ACTIVE.post = (tt) => cctvFilter('CAM 01 · CORRIDOR', tt, zoomK > 0.2 ? 4 : 0); };
+SH.home = (t, d, S) => { showSet('home'); [WILL, SARAH, ROBERT, PAT1].forEach(p => pose(p, {vis: false}));
+  const ring = S.lines[1] && t > S.lines[1].s + 0.6; HOME.scr.material.color.set(ring ? (Math.sin(t * 8) > 0 ? '#9fd0ff' : '#5a8fd0') : '#111');
+  HOME.phone.position.x = -0.8 + (ring ? Math.sin(t * 60) * 0.006 : 0);
+  pose(DANIEL, {t, x: -1.0, z: -1.35, ry: 0, sit: true, sitH: 0.62, hp: ring ? 0.35 : 0.1, worry: ring ? 0.8 : 0.5, blinks: [1.2, 4.0]});
+  camMove(P(1.4, 2.0, 2.4), P(0.9, 1.8, 1.6), P(-1.0, 1.2, -1.2), P(-1.0, 1.1, -1.0), ease(t / d), 42); };
+SH.home_phone = (t, d, S) => { showSet('home'); HOME.scr.material.color.set('#111'); HOME.phone.visible = false;
+  pose(DANIEL, {t, x: -1.0, z: -1.35, ry: 0, sit: true, sitH: 0.62, phoneR: true, worry: 0.6 + 0.4 * ease(t / d), blinks: [2.0]});
+  camMove(P(-0.2, 2.4, 1.4), P(-0.3, 2.35, 1.1), P(-1.0, 2.05, -1.35), P(-1.0, 2.05, -1.35), ease(t / d), 40); };
+SH.final = (t, d, S) => { showSet('home'); HOME.phone.visible = true;
+  const appear = S.lines[1] ? ease((t - S.lines[1].s) / 1.0) : 0;
+  pose(DANIEL, {t, x: -1.0, z: -1.35, ry: 0, sit: true, sitH: 0.62, worry: 1, blinks: [1.0, 3.3]});
+  pose(WILL, {t, x: 0.7, z: -2.7, ry: -0.15, vis: appear > 0.02}); glowW.position.set(0.6, 2.6, -2.0); glowW.intensity = 2.5 * appear;
+  camMove(P(0.4, 2.4, 2.6), P(0.0, 2.3, 1.8), P(-0.3, 2.0, -1.6), P(-0.4, 2.05, -1.8), ease(t / d), 42); };
+
+// ---------- main render entry
+function drawCaption(text, quote, a, s) {
+  if (a <= 0) return;
+  o.save(); o.globalAlpha = a; o.translate(W / 2, 1330); o.scale(s, s);
+  o.font = 'bold 62px Poppins'; o.textAlign = 'center'; o.lineJoin = 'round'; o.textBaseline = 'middle';
+  const words = (quote ? '"' + text + '"' : text).split(' '); const lines = []; let cur = '';
+  for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (o.measureText(tt).width > 920 && cur) { lines.push(cur); cur = w; } else cur = tt; }
+  lines.push(cur);
+  lines.forEach((ln, i) => { const y = (i - (lines.length - 1) / 2) * 76; o.lineWidth = 14; o.strokeStyle = '#0b0910'; o.strokeText(ln, 0, y); o.fillStyle = quote ? '#ffe28a' : '#ffffff'; o.fillText(ln, 0, y); });
+  o.restore();
+}
+let TL = null;
+window.setTimeline = tl => { TL = tl; };
+window.renderAt = function (T, opts = {}) {
+  let S = TL.shots.find(s => T >= s.start && T < s.start + s.dur) || TL.shots[TL.shots.length - 1];
+  const t = T - S.start;
+  ACTIVE = {draw2d: null, post: null};
+  PEOPLE.forEach(p => p.g.visible = false); glowW.intensity = 0; MAINT.handset.visible = true; HOME.phone.visible = true;
+  (SH[S.shot] || SH.ext)(t, S.dur, S);
+  scene.background = new THREE.Color(BGC[Object.keys(SETS).find(k => SETS[k].visible)] || '#000');
+  R.render(scene, cam);
+  o.filter = 'none'; o.clearRect(0, 0, W, H); o.drawImage(R.domElement, 0, 0);
+  if (ACTIVE.post) ACTIVE.post(t);
+  if (ACTIVE.draw2d) ACTIVE.draw2d(t, S.dur, S);
+  const g = o.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(6,4,14,0.6)'); o.fillStyle = g; o.fillRect(0, 0, W, H);
+  if (!opts.noCaps) for (const sh_ of TL.shots) for (const [cs, ce, txt, q] of sh_.caps) if (T >= cs && T <= ce) drawCaption(txt, q, Math.min(1, (T - cs) / 0.12, (ce - T) / 0.12), 0.88 + 0.12 * Math.min(1, (T - cs) / 0.18));
+  // shot-boundary dip
+  const ds = Math.min(t, S.dur - t); if (ds < 0.12 && S !== TL.shots[0]) { o.fillStyle = `rgba(0,0,0,${(1 - ds / 0.12) * 0.7})`; o.fillRect(0, 0, W, H); }
+  if (T < 0.4) { o.fillStyle = `rgba(0,0,0,${1 - T / 0.4})`; o.fillRect(0, 0, W, H); }
+  if (opts.thumb) opts_thumb(opts.thumb);
+  return out.toDataURL('image/jpeg', 0.9);
+};
+function opts_thumb(th) {
+  // dark grade + big hook text + part label
+  const g = o.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.35, 'rgba(0,0,0,0)'); g.addColorStop(0.7, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.7)');
+  o.fillStyle = g; o.fillRect(0, 0, W, H);
+  o.textAlign = 'center'; o.textBaseline = 'middle'; o.lineJoin = 'round';
+  o.font = '800 64px Montserrat, Poppins'; o.fillStyle = '#ffffff'; o.fillText('SOMEONE WAS THERE', W / 2, 150);
+  const lines = th.title.split('|');
+  o.font = '900 118px Montserrat, Poppins';
+  lines.forEach((l, i) => { const y = 1440 + i * 132; o.lineWidth = 22; o.strokeStyle = '#0a0810'; o.strokeText(l, W / 2, y); o.fillStyle = i === lines.length - 1 ? th.color : '#ffffff'; o.fillText(l, W / 2, y); });
+  o.fillStyle = th.color; rr(W / 2 - 170, 1740, 340, 96, 48); o.fill(); o.fillStyle = '#0a0810'; o.font = '800 56px Montserrat, Poppins'; o.fillText(th.part, W / 2, 1790);
+}
+window.READY = true;
+</script>
+</body></html>

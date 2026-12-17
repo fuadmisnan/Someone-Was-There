@@ -1,0 +1,605 @@
+{
+ "ep": 3,
+ "dur": 95.180862,
+ "shots": [
+  {
+   "shot": "reunion",
+   "start": 0.0,
+   "dur": 10.150522,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "This time, I could see his face clearly. William Wilson.",
+     "file": "/home/claude/swt/vo/ep3/s00_0.wav",
+     "s": 0.4,
+     "e": 3.857755
+    },
+    {
+     "spk": "W",
+     "text": "You came... at last.",
+     "file": "/home/claude/swt/vo/ep3/s00_1.wav",
+     "s": 4.207755000000001,
+     "e": 6.245760000000001
+    },
+    {
+     "spk": "S",
+     "text": "Dad...?",
+     "file": "/home/claude/swt/vo/ep3/s00_2.wav",
+     "s": 6.59576,
+     "e": 6.943969
+    },
+    {
+     "spk": "W",
+     "text": "I've waited for you for so long.",
+     "file": "/home/claude/swt/vo/ep3/s00_3.wav",
+     "s": 7.293969000000001,
+     "e": 9.700522000000001
+    }
+   ],
+   "caps": [
+    [
+     0.4,
+     2.8204285000000002,
+     "This time, I could see his face",
+     false
+    ],
+    [
+     2.8204285000000002,
+     4.157755000000001,
+     "clearly. William Wilson.",
+     false
+    ],
+    [
+     4.207755000000001,
+     6.5457600000000005,
+     "You came... at last.",
+     true
+    ],
+    [
+     6.59576,
+     7.243969000000001,
+     "Dad...?",
+     true
+    ],
+    [
+     7.293969000000001,
+     10.300522,
+     "I've waited for you for so long.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "sarah_walks",
+   "start": 10.150522,
+   "dur": 4.352517000000001,
+   "lines": [
+    {
+     "spk": "D",
+     "text": "Sarah, don't!",
+     "file": "/home/claude/swt/vo/ep3/s01_0.wav",
+     "s": 0.3,
+     "e": 1.229433
+    },
+    {
+     "spk": "N",
+     "text": "She didn't listen. She walked straight to him.",
+     "file": "/home/claude/swt/vo/ep3/s01_1.wav",
+     "s": 1.579433,
+     "e": 3.9025170000000005
+    }
+   ],
+   "caps": [
+    [
+     10.450522000000001,
+     11.679955,
+     "Sarah, don't!",
+     true
+    ],
+    [
+     11.729955,
+     14.653039000000001,
+     "She didn't listen. She walked straight to him.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "blackout",
+   "start": 14.503039000000001,
+   "dur": 9.606304,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Then every light in the ward went out.",
+     "file": "/home/claude/swt/vo/ep3/s02_0.wav",
+     "s": 0.5,
+     "e": 2.1198870000000003
+    },
+    {
+     "spk": "N",
+     "text": "Something hit the floor. Sarah was crying.",
+     "file": "/home/claude/swt/vo/ep3/s02_1.wav",
+     "s": 2.469887,
+     "e": 4.821701
+    },
+    {
+     "spk": "W",
+     "text": "Don't be afraid. I just want to go home.",
+     "file": "/home/claude/swt/vo/ep3/s02_2.wav",
+     "s": 5.1717010000000005,
+     "e": 9.156304
+    }
+   ],
+   "caps": [
+    [
+     15.003039000000001,
+     16.922926,
+     "Then every light in the ward went out.",
+     false
+    ],
+    [
+     16.972926,
+     18.316819714285714,
+     "Something hit the floor.",
+     false
+    ],
+    [
+     18.316819714285714,
+     19.62474,
+     "Sarah was crying.",
+     false
+    ],
+    [
+     19.67474,
+     24.259343,
+     "Don't be afraid. I just want to go home.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "powerdown",
+     14.803039000000002
+    ],
+    [
+     "drop",
+     16.972926
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "lights_back",
+   "start": 24.109343000000003,
+   "dur": 3.168481,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "When the lights came back on... the bed was empty.",
+     "file": "/home/claude/swt/vo/ep3/s03_0.wav",
+     "s": 0.4,
+     "e": 2.7184809999999997
+    }
+   ],
+   "caps": [
+    [
+     24.509343,
+     25.9004316,
+     "When the lights came back on...",
+     false
+    ],
+    [
+     25.9004316,
+     27.427824,
+     "the bed was empty.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "powerup",
+     24.109343000000003
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "photo",
+   "start": 27.277824000000003,
+   "dur": 9.055601000000001,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "On the pillow lay an old photo. A little girl, and her father.",
+     "file": "/home/claude/swt/vo/ep3/s04_0.wav",
+     "s": 0.3,
+     "e": 3.998141
+    },
+    {
+     "spk": "N",
+     "text": "On the back, it said: For Sarah. Dad is always waiting.",
+     "file": "/home/claude/swt/vo/ep3/s04_1.wav",
+     "s": 4.348141,
+     "e": 8.255601
+    }
+   ],
+   "caps": [
+    [
+     27.577824000000003,
+     29.569130692307695,
+     "On the pillow lay an old photo.",
+     false
+    ],
+    [
+     29.569130692307695,
+     31.575965,
+     "A little girl, and her father.",
+     false
+    ],
+    [
+     31.625965,
+     34.11253045454546,
+     "On the back, it said: For Sarah.",
+     false
+    ],
+    [
+     34.11253045454546,
+     36.133425,
+     "Dad is always waiting.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "cctv_room",
+   "start": 36.333425000000005,
+   "dur": 5.563878,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "The next morning, I asked Robert, the security guard, to pull up the CCTV.",
+     "file": "/home/claude/swt/vo/ep3/s05_0.wav",
+     "s": 0.3,
+     "e": 5.113878
+    }
+   ],
+   "caps": [
+    [
+     36.633425,
+     39.040364000000004,
+     "The next morning, I asked Robert, the",
+     false
+    ],
+    [
+     39.040364000000004,
+     42.04730300000001,
+     "security guard, to pull up the CCTV.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "cctv1",
+   "start": 41.89730300000001,
+   "dur": 13.456938999999998,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "At first, it all looked normal. Me walking in. Me talking to someone.",
+     "file": "/home/claude/swt/vo/ep3/s06_0.wav",
+     "s": 0.3,
+     "e": 4.61127
+    },
+    {
+     "spk": "N",
+     "text": "But I was talking to no one. Sarah wasn't on the footage. Not once.",
+     "file": "/home/claude/swt/vo/ep3/s06_1.wav",
+     "s": 4.96127,
+     "e": 8.939751
+    },
+    {
+     "spk": "N",
+     "text": "I just stood next to Bed 12... for almost twenty minutes.",
+     "file": "/home/claude/swt/vo/ep3/s06_2.wav",
+     "s": 9.289750999999999,
+     "e": 13.006939
+    }
+   ],
+   "caps": [
+    [
+     42.197303000000005,
+     44.18711992307693,
+     "At first, it all looked normal.",
+     false
+    ],
+    [
+     44.18711992307693,
+     46.80857300000001,
+     "Me walking in. Me talking to someone.",
+     false
+    ],
+    [
+     46.85857300000001,
+     48.84781350000001,
+     "But I was talking to no one.",
+     false
+    ],
+    [
+     48.84781350000001,
+     51.137054000000006,
+     "Sarah wasn't on the footage. Not once.",
+     false
+    ],
+    [
+     51.187054,
+     53.55253727272728,
+     "I just stood next to Bed 12...",
+     false
+    ],
+    [
+     53.55253727272728,
+     55.504242000000005,
+     "for almost twenty minutes.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "static",
+     41.89730300000001
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "cctv2",
+   "start": 55.354242000000006,
+   "dur": 8.76322,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Then Robert checked the corridor camera. An old man appeared... right behind me.",
+     "file": "/home/claude/swt/vo/ep3/s07_0.wav",
+     "s": 0.3,
+     "e": 4.757211
+    },
+    {
+     "spk": "N",
+     "text": "Robert zoomed in. The old man... had no shadow.",
+     "file": "/home/claude/swt/vo/ep3/s07_1.wav",
+     "s": 5.1072109999999995,
+     "e": 7.96322
+    }
+   ],
+   "caps": [
+    [
+     55.654242,
+     57.71141630769231,
+     "Then Robert checked the corridor camera.",
+     false
+    ],
+    [
+     57.71141630769231,
+     59.08286584615385,
+     "An old man appeared...",
+     false
+    ],
+    [
+     59.08286584615385,
+     60.41145300000001,
+     "right behind me.",
+     false
+    ],
+    [
+     60.461453000000006,
+     62.36545900000001,
+     "Robert zoomed in. The old man...",
+     false
+    ],
+    [
+     62.36545900000001,
+     63.91746200000001,
+     "had no shadow.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "static",
+     55.354242000000006
+    ],
+    [
+     "sting",
+     62.06145300000001
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "home",
+   "start": 64.117462,
+   "dur": 6.49009,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I quit a few days later. I never went back.",
+     "file": "/home/claude/swt/vo/ep3/s08_0.wav",
+     "s": 0.3,
+     "e": 2.857256
+    },
+    {
+     "spk": "N",
+     "text": "Three weeks later, the hospital called.",
+     "file": "/home/claude/swt/vo/ep3/s08_1.wav",
+     "s": 3.207256,
+     "e": 5.09009
+    }
+   ],
+   "caps": [
+    [
+     64.417462,
+     65.9518156,
+     "I quit a few days later.",
+     false
+    ],
+    [
+     65.9518156,
+     67.27471800000001,
+     "I never went back.",
+     false
+    ],
+    [
+     67.324718,
+     69.807552,
+     "Three weeks later, the hospital called.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "ring",
+     67.924718
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "home_phone",
+   "start": 70.607552,
+   "dur": 13.408821,
+   "lines": [
+    {
+     "spk": "NP",
+     "text": "Do you remember a patient named William Wilson?",
+     "file": "/home/claude/swt/vo/ep3/s09_0.wav",
+     "s": 0.3,
+     "e": 2.8729709999999997
+    },
+    {
+     "spk": "N",
+     "text": "Last night, a new patient was admitted to Bed 12. An old man. He keeps asking for someone named Daniel.",
+     "file": "/home/claude/swt/vo/ep3/s09_1.wav",
+     "s": 3.222971,
+     "e": 9.619479
+    },
+    {
+     "spk": "NP",
+     "text": "He said... someone still hasn't gone home.",
+     "file": "/home/claude/swt/vo/ep3/s09_2.wav",
+     "s": 9.969479,
+     "e": 12.508821
+    }
+   ],
+   "caps": [
+    [
+     70.907552,
+     73.780523,
+     "Do you remember a patient named William Wilson?",
+     true
+    ],
+    [
+     73.830523,
+     76.0693008,
+     "Last night, a new patient was admitted",
+     false
+    ],
+    [
+     76.0693008,
+     77.98825319999999,
+     "to Bed 12. An old man.",
+     false
+    ],
+    [
+     77.9882532,
+     80.52703100000001,
+     "He keeps asking for someone named Daniel.",
+     false
+    ],
+    [
+     80.577031,
+     83.716373,
+     "He said... someone still hasn't gone home.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "hangup",
+     82.977031
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "final",
+   "start": 84.016373,
+   "dur": 6.514489,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "If William Wilson died eight years ago... who was in Bed 12?",
+     "file": "/home/claude/swt/vo/ep3/s10_0.wav",
+     "s": 0.3,
+     "e": 3.538639
+    },
+    {
+     "spk": "N",
+     "text": "And why is he still looking for me?",
+     "file": "/home/claude/swt/vo/ep3/s10_1.wav",
+     "s": 3.888639,
+     "e": 5.314489
+    }
+   ],
+   "caps": [
+    [
+     84.316373,
+     86.20557908333333,
+     "If William Wilson died eight years ago...",
+     false
+    ],
+    [
+     86.20557908333333,
+     87.855012,
+     "who was in Bed 12?",
+     false
+    ],
+    [
+     87.905012,
+     89.330862,
+     "And why is he still looking for me?",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     87.905012
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "endcard",
+   "start": 90.530862,
+   "dur": 4.65,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "boom",
+     90.530862
+    ]
+   ],
+   "card": "THE END|Watch again from Part 1.|Who never cast a shadow?"
+  }
+ ]
+}
