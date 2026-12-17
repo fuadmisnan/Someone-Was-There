@@ -1,18 +1,18 @@
 """Usage: render.py EP stills t1 t2 ... | render.py EP video OUT [t0 t1]  | render.py EP thumb T 'TITLE|LINE2' COLOR 'PART 1' OUT"""
 import sys, base64, subprocess, json, time
 from playwright.sync_api import sync_playwright
-EP = sys.argv[1]; mode = sys.argv[2]
+EP = sys.argv[1]; mode = sys.argv[2]; LAND = EP == 'L'
 tl = json.load(open(f'/home/claude/swt/tl_ep{EP}.json'))
-port = 8770 + int(EP)
+port = 8779 if LAND else 8770 + int(EP)
 srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(port), '--bind', '127.0.0.1'], cwd='/home/claude/swt', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 time.sleep(1)
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True, args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'])
-        pg = b.new_page(viewport={'width': 1080, 'height': 1920})
+        pg = b.new_page(viewport={'width': 1920, 'height': 1080} if LAND else {'width': 1080, 'height': 1920})
         pg.on('console', lambda m: print('console:', m.text) if m.type == 'error' else None)
         pg.on('pageerror', lambda e: print('PAGEERROR', e))
-        pg.goto(f'http://127.0.0.1:{port}/hospital.html'); pg.wait_for_function('window.READY === true', timeout=60000)
+        pg.goto(f'http://127.0.0.1:{port}/hospital.html' + ('?land=1' if LAND else '')); pg.wait_for_function('window.READY === true', timeout=60000)
         pg.evaluate("document.fonts.load('800 64px Montserrat')"); pg.evaluate("document.fonts.load('bold 62px Poppins')")
         pg.evaluate('tl => window.setTimeline(tl)', tl)
         if mode == 'stills':

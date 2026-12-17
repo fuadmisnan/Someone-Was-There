@@ -1,9 +1,9 @@
 """Build the full soundtrack for an episode from its timeline: voices, ambience per location, SFX, dark score, ducking."""
 import numpy as np, wave, json, sys
-EP = int(sys.argv[1])
+EP = sys.argv[1] if sys.argv[1] == 'L' else int(sys.argv[1])
 TL = json.load(open(f'/home/claude/swt/tl_ep{EP}.json'))
 SR = 44100; DUR = TL['dur']; N = int(SR * DUR) + SR
-rng = np.random.default_rng(EP)
+rng = np.random.default_rng(7)
 t_all = np.arange(N) / SR
 
 def lp(x, k):  # moving-average lowpass (k samples)
@@ -21,7 +21,7 @@ SET = {'ext': 'ext', 'corridor_walk': 'hall', 'counter': 'ward', 'ward_walk': 'w
        'turn_sarah': 'ward', 'bed_empty': 'ward', 'counter2': 'ward', 'watch': 'ward', 'endcard': 'ward', 'maint': 'maint', 'maint_phone': 'maint',
        'phone_display': 'maint', 'counter3': 'ward', 'records': 'rec', 'file': 'rec', 'sarah_sit': 'rec', 'records_phone': 'rec', 'pa': 'rec',
        'sarah_close': 'rec', 'ward_walk2': 'ward', 'bed_sitting': 'ward', 'reunion': 'ward', 'sarah_walks': 'ward', 'blackout': 'dark', 'lights_back': 'ward',
-       'photo': 'ward', 'cctv_room': 'cctv', 'cctv1': 'cctv', 'cctv2': 'cctv', 'home': 'home', 'home_phone': 'home', 'final': 'home'}
+       'photo': 'ward', 'cold_open': 'cctv', 'title': 'dark', 'chapter': 'dark', 'ward_wide': 'ward', 'flash_sarah': 'hall', 'flash_bed': 'ward', 'bed12_dark': 'ward', 'cctv_room': 'cctv', 'cctv1': 'cctv', 'cctv2': 'cctv', 'home': 'home', 'home_phone': 'home', 'final': 'home'}
 def bed(kind, n):
     t = np.arange(n) / SR
     if kind == 'ext':

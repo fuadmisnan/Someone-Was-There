@@ -5,10 +5,12 @@ cm.SSL_CTX = ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')
 sys.path.insert(0, '/home/claude/swt')
 from ep_hospital import EPISODES, VOICES, FILTERS
 
-EP = int(sys.argv[1])
+EP = sys.argv[1] if sys.argv[1] == 'L' else int(sys.argv[1])
 D = f'/home/claude/swt/vo/ep{EP}/'
 os.makedirs(D, exist_ok=True)
-GAP = 0.35  # silence between lines
+GAP = 0.6 if EP == 'L' else 0.35  # silence between lines
+import hashlib
+def vf(spk, text): return D + hashlib.md5((spk + '|' + text).encode()).hexdigest()[:12] + '.wav'
 
 def dur(f):
     return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
@@ -43,7 +45,7 @@ async def main():
     jobs = []
     for si, (sid, lines, ex) in enumerate(shots):
         for li, (spk, text) in enumerate(lines):
-            f = f'{D}s{si:02d}_{li}.wav'
+            f = vf(spk, text)
             if not os.path.exists(f):
                 await tts(text, spk, f)
     tl, t = [], 0.0
@@ -52,11 +54,11 @@ async def main():
         lt = ex.get('pre', 0.3)
         L = []
         for li, (spk, text) in enumerate(lines):
-            f = f'{D}s{si:02d}_{li}.wav'
+            f = vf(spk, text)
             d = dur(f)
             L.append({'spk': spk, 'text': text, 'file': f, 's': lt, 'e': lt + d})
             lt += d + GAP
-        sdur = (L[-1]['e'] if L else lt) + ex.get('pad', 0.45)
+        sdur = (L[-1]['e'] if L else lt) + ex.get('pad', 1.1 if EP == 'L' else 0.45)
         # captions: chunk each line proportional to word count
         caps = []
         for l in L:

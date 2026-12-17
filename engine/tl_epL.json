@@ -1,0 +1,2993 @@
+{
+ "ep": "L",
+ "dur": 552.228461,
+ "shots": [
+  {
+   "shot": "cold_open",
+   "start": 0.0,
+   "dur": 13.500727,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "This is CCTV footage from a private hospital, recorded two years ago.",
+     "file": "/home/claude/swt/vo/epL/566d18eb96fc.wav",
+     "s": 0.8,
+     "e": 5.166168
+    },
+    {
+     "spk": "N",
+     "text": "That man walking into Ward 7... is me.",
+     "file": "/home/claude/swt/vo/epL/b64e5bc5268a.wav",
+     "s": 5.7661679999999995,
+     "e": 8.722427
+    },
+    {
+     "spk": "N",
+     "text": "Now look at the old man behind me.",
+     "file": "/home/claude/swt/vo/epL/4875debea8c0.wav",
+     "s": 9.322427,
+     "e": 10.993017
+    },
+    {
+     "spk": "N",
+     "text": "He has no shadow.",
+     "file": "/home/claude/swt/vo/epL/d66404ce6d57.wav",
+     "s": 11.593017,
+     "e": 12.500727
+    }
+   ],
+   "caps": [
+    [
+     0.8,
+     3.346931333333333,
+     "This is CCTV footage from a private",
+     false
+    ],
+    [
+     3.346931333333333,
+     5.716168,
+     "hospital, recorded two years ago.",
+     false
+    ],
+    [
+     5.7661679999999995,
+     9.272426999999999,
+     "That man walking into Ward 7... is me.",
+     false
+    ],
+    [
+     9.322427,
+     11.543016999999999,
+     "Now look at the old man behind me.",
+     false
+    ],
+    [
+     11.593017,
+     13.100727,
+     "He has no shadow.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "static",
+     0.0
+    ],
+    [
+     "sting",
+     11.593017
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "title",
+   "start": 13.500727,
+   "dur": 5.300000000000001,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "boom",
+     13.700726999999999
+    ]
+   ],
+   "card": "THE HOSPITAL ROOM|THAT WAS NEVER EMPTY"
+  },
+  {
+   "shot": "chapter",
+   "start": 18.800727000000002,
+   "dur": 3.7,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "hit",
+     18.900727000000003
+    ]
+   ],
+   "card": "CHAPTER ONE|WARD 7"
+  },
+  {
+   "shot": "ext",
+   "start": 22.500727,
+   "dur": 20.585239,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "My name is Daniel. I'm thirty-five. For almost three years, I worked as a maintenance technician at a private hospital.",
+     "file": "/home/claude/swt/vo/epL/db903fd4d946.wav",
+     "s": 0.6,
+     "e": 7.76059
+    },
+    {
+     "spk": "N",
+     "text": "Sometimes I worked mornings. But mostly... I worked nights.",
+     "file": "/home/claude/swt/vo/epL/9e9e0da85701.wav",
+     "s": 8.36059,
+     "e": 12.460681000000001
+    },
+    {
+     "spk": "N",
+     "text": "The night shift had a rhythm. Rounds, repairs, coffee... and silence. Nothing ever really happened.",
+     "file": "/home/claude/swt/vo/epL/ce827765d46b.wav",
+     "s": 13.060680999999999,
+     "e": 19.485239
+    }
+   ],
+   "caps": [
+    [
+     23.100727000000003,
+     24.532845000000002,
+     "My name is Daniel.",
+     false
+    ],
+    [
+     24.532845000000002,
+     27.039051500000003,
+     "I'm thirty-five. For almost three years, I",
+     false
+    ],
+    [
+     27.0390515,
+     30.811317,
+     "worked as a maintenance technician at a private hospital.",
+     false
+    ],
+    [
+     30.861317,
+     32.68357966666667,
+     "Sometimes I worked mornings.",
+     false
+    ],
+    [
+     32.68357966666667,
+     35.511408,
+     "But mostly... I worked nights.",
+     false
+    ],
+    [
+     35.561408,
+     38.1312312,
+     "The night shift had a rhythm.",
+     false
+    ],
+    [
+     38.1312312,
+     40.27275053333334,
+     "Rounds, repairs, coffee... and silence.",
+     false
+    ],
+    [
+     40.27275053333334,
+     42.585966000000006,
+     "Nothing ever really happened.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "corridor_walk",
+   "start": 43.085966,
+   "dur": 19.718163,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "People think hospitals are scary at night. They never scared me.",
+     "file": "/home/claude/swt/vo/epL/d5592763e779.wav",
+     "s": 0.3,
+     "e": 3.7923359999999997
+    },
+    {
+     "spk": "N",
+     "text": "I'd seen patients, nurses, doctors... families sitting beside the people they love.",
+     "file": "/home/claude/swt/vo/epL/56a4e9527ee1.wav",
+     "s": 4.392335999999999,
+     "e": 9.237438
+    },
+    {
+     "spk": "N",
+     "text": "I'd even seen people die.",
+     "file": "/home/claude/swt/vo/epL/31572723f4df.wav",
+     "s": 9.837437999999999,
+     "e": 11.193651
+    },
+    {
+     "spk": "N",
+     "text": "When you work nights long enough, you stop noticing the sounds. The hum. The beeps. The footsteps that aren't yours.",
+     "file": "/home/claude/swt/vo/epL/c521d27ff512.wav",
+     "s": 11.793650999999999,
+     "e": 18.618163
+    }
+   ],
+   "caps": [
+    [
+     43.385965999999996,
+     45.60836163636363,
+     "People think hospitals are scary at night.",
+     false
+    ],
+    [
+     45.60836163636363,
+     47.428302,
+     "They never scared me.",
+     false
+    ],
+    [
+     47.478302,
+     49.4970945,
+     "I'd seen patients, nurses, doctors...",
+     false
+    ],
+    [
+     49.497094499999996,
+     52.873404,
+     "families sitting beside the people they love.",
+     false
+    ],
+    [
+     52.923404,
+     54.829617,
+     "I'd even seen people die.",
+     false
+    ],
+    [
+     54.879616999999996,
+     57.2681962,
+     "When you work nights long enough, you",
+     false
+    ],
+    [
+     57.2681962,
+     58.6330986,
+     "stop noticing the sounds.",
+     false
+    ],
+    [
+     58.6330986,
+     59.998000999999995,
+     "The hum. The beeps.",
+     false
+    ],
+    [
+     59.998001,
+     62.304129,
+     "The footsteps that aren't yours.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "ward_wide",
+   "start": 62.804129,
+   "dur": 10.137935999999998,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "But about two years ago, something happened in that hospital that still keeps me awake.",
+     "file": "/home/claude/swt/vo/epL/fdb8ff02c534.wav",
+     "s": 0.3,
+     "e": 4.573672999999999
+    },
+    {
+     "spk": "N",
+     "text": "Some nights, when I close my eyes... I'm back in Ward 7.",
+     "file": "/home/claude/swt/vo/epL/69d510093ba1.wav",
+     "s": 5.173672999999999,
+     "e": 9.037935999999998
+    }
+   ],
+   "caps": [
+    [
+     63.104129,
+     65.09850973333333,
+     "But about two years ago, something happened",
+     false
+    ],
+    [
+     65.09850973333333,
+     67.927802,
+     "in that hospital that still keeps me awake.",
+     false
+    ],
+    [
+     67.977802,
+     70.23195541666666,
+     "Some nights, when I close my eyes...",
+     false
+    ],
+    [
+     70.23195541666666,
+     72.44206499999999,
+     "I'm back in Ward 7.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "flicker",
+     63.804129
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "corridor_walk",
+   "start": 72.942065,
+   "dur": 11.892449,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "It started one night, at around 2:15 a.m. I got a call from a nurse named Sarah.",
+     "file": "/home/claude/swt/vo/epL/35df8b263007.wav",
+     "s": 0.3,
+     "e": 5.5530159999999995
+    },
+    {
+     "spk": "N",
+     "text": "She needed me to check a light in Ward 7. The one at the end of the corridor kept flickering.",
+     "file": "/home/claude/swt/vo/epL/d68ba94bcd7c.wav",
+     "s": 6.153015999999999,
+     "e": 10.792449
+    }
+   ],
+   "caps": [
+    [
+     73.242065,
+     75.40507158823529,
+     "It started one night, at around 2:15",
+     false
+    ],
+    [
+     75.40507158823529,
+     77.56807817647058,
+     "a.m. I got a call from a",
+     false
+    ],
+    [
+     77.56807817647059,
+     79.045081,
+     "nurse named Sarah.",
+     false
+    ],
+    [
+     79.095081,
+     80.71888254999999,
+     "She needed me to check a light",
+     false
+    ],
+    [
+     80.71888255,
+     82.3426841,
+     "in Ward 7. The one at the",
+     false
+    ],
+    [
+     82.3426841,
+     84.334514,
+     "end of the corridor kept flickering.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "counter",
+   "start": 84.834514,
+   "dur": 16.978344999999997,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "When I got there, Sarah was at the nurses' station, sorting medication.",
+     "file": "/home/claude/swt/vo/epL/57210eb97843.wav",
+     "s": 0.3,
+     "e": 3.9528119999999998
+    },
+    {
+     "spk": "S",
+     "text": "Daniel, can you check the light at the end of the ward? It's been flickering all night.",
+     "file": "/home/claude/swt/vo/epL/cc63588ee6e4.wav",
+     "s": 4.552811999999999,
+     "e": 8.858073
+    },
+    {
+     "spk": "D",
+     "text": "Sure. Busy night?",
+     "file": "/home/claude/swt/vo/epL/b8722b1b825b.wav",
+     "s": 9.458072999999999,
+     "e": 10.774036999999998
+    },
+    {
+     "spk": "S",
+     "text": "Not really. Just a few patients.",
+     "file": "/home/claude/swt/vo/epL/89d63fc61268.wav",
+     "s": 11.374036999999998,
+     "e": 13.840589999999999
+    },
+    {
+     "spk": "S",
+     "text": "The last bed is empty.",
+     "file": "/home/claude/swt/vo/epL/bf8c1518d52f.wav",
+     "s": 14.440589999999998,
+     "e": 15.878344999999998
+    }
+   ],
+   "caps": [
+    [
+     85.134514,
+     87.265321,
+     "When I got there, Sarah was at",
+     false
+    ],
+    [
+     87.265321,
+     89.337326,
+     "the nurses' station, sorting medication.",
+     false
+    ],
+    [
+     89.387326,
+     91.16008052941177,
+     "Daniel, can you check the light at",
+     true
+    ],
+    [
+     91.16008052941176,
+     92.42633376470587,
+     "the end of the ward?",
+     true
+    ],
+    [
+     92.42633376470587,
+     94.242587,
+     "It's been flickering all night.",
+     true
+    ],
+    [
+     94.292587,
+     96.158551,
+     "Sure. Busy night?",
+     true
+    ],
+    [
+     96.208551,
+     99.225104,
+     "Not really. Just a few patients.",
+     true
+    ],
+    [
+     99.275104,
+     101.31285899999999,
+     "The last bed is empty.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "ward_walk",
+   "start": 101.812859,
+   "dur": 19.7222,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I walked down the ward. It was completely silent.",
+     "file": "/home/claude/swt/vo/epL/0c1a152f0016.wav",
+     "s": 0.3,
+     "e": 3.003265
+    },
+    {
+     "spk": "N",
+     "text": "Just the hum of the air conditioning... and the soft beeping of monitors from a few beds.",
+     "file": "/home/claude/swt/vo/epL/73e53f172785.wav",
+     "s": 3.603265,
+     "e": 7.7743079999999996
+    },
+    {
+     "spk": "N",
+     "text": "Most of the curtains were drawn. Somewhere, a patient was snoring softly.",
+     "file": "/home/claude/swt/vo/epL/3871108f0a3e.wav",
+     "s": 8.374308,
+     "e": 12.679727999999999
+    },
+    {
+     "spk": "N",
+     "text": "And at the far end, the light buzzed on and off, on and off... like it was trying to tell me something.",
+     "file": "/home/claude/swt/vo/epL/e437338a7b8a.wav",
+     "s": 13.279727999999999,
+     "e": 18.6222
+    }
+   ],
+   "caps": [
+    [
+     102.112859,
+     103.61467288888889,
+     "I walked down the ward.",
+     false
+    ],
+    [
+     103.61467288888889,
+     105.366124,
+     "It was completely silent.",
+     false
+    ],
+    [
+     105.416124,
+     107.13361229411764,
+     "Just the hum of the air conditioning...",
+     false
+    ],
+    [
+     107.13361229411765,
+     108.8511005882353,
+     "and the soft beeping of monitors from",
+     false
+    ],
+    [
+     108.8511005882353,
+     110.137167,
+     "a few beds.",
+     false
+    ],
+    [
+     110.187167,
+     112.339877,
+     "Most of the curtains were drawn.",
+     false
+    ],
+    [
+     112.339877,
+     115.04258700000001,
+     "Somewhere, a patient was snoring softly.",
+     false
+    ],
+    [
+     115.09258700000001,
+     116.79246445454547,
+     "And at the far end, the light",
+     false
+    ],
+    [
+     116.79246445454545,
+     118.49234190909091,
+     "buzzed on and off, on and off...",
+     false
+    ],
+    [
+     118.49234190909091,
+     121.03505899999999,
+     "like it was trying to tell me something.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "flicker",
+     102.012859
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "switch",
+   "start": 121.535059,
+   "dur": 6.202721,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I was checking the switch panel when, behind me, a heart monitor started beeping.",
+     "file": "/home/claude/swt/vo/epL/764e8c29f9b4.wav",
+     "s": 0.3,
+     "e": 4.602721
+    }
+   ],
+   "caps": [
+    [
+     121.835059,
+     123.9864195,
+     "I was checking the switch panel when,",
+     false
+    ],
+    [
+     123.98641950000001,
+     126.73778,
+     "behind me, a heart monitor started beeping.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     123.43505900000001
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "bed_reveal",
+   "start": 127.73778,
+   "dur": 13.063673999999999,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I turned around.",
+     "file": "/home/claude/swt/vo/epL/537f4a7ee775.wav",
+     "s": 0.3,
+     "e": 1.062472
+    },
+    {
+     "spk": "N",
+     "text": "On the last bed lay an old man. Pale face. White hair. A blue hospital gown.",
+     "file": "/home/claude/swt/vo/epL/d13ad373d746.wav",
+     "s": 1.662472,
+     "e": 7.076327
+    },
+    {
+     "spk": "N",
+     "text": "I thought maybe a new patient had just been admitted.",
+     "file": "/home/claude/swt/vo/epL/d420df4478f7.wav",
+     "s": 7.676327,
+     "e": 9.98508
+    },
+    {
+     "spk": "D",
+     "text": "Sir... are you okay?",
+     "file": "/home/claude/swt/vo/epL/0b96754c5598.wav",
+     "s": 10.58508,
+     "e": 11.963674
+    }
+   ],
+   "caps": [
+    [
+     128.03778,
+     129.35025199999998,
+     "I turned around.",
+     false
+    ],
+    [
+     129.400252,
+     131.7688135625,
+     "On the last bed lay an old",
+     false
+    ],
+    [
+     131.76881356250001,
+     133.46064325,
+     "man. Pale face. White hair.",
+     false
+    ],
+    [
+     133.46064325,
+     135.364107,
+     "A blue hospital gown.",
+     false
+    ],
+    [
+     135.414107,
+     137.0302341,
+     "I thought maybe a new patient had",
+     false
+    ],
+    [
+     137.0302341,
+     138.27285999999998,
+     "just been admitted.",
+     false
+    ],
+    [
+     138.32286,
+     140.30145399999998,
+     "Sir... are you okay?",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     127.73778
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "old_close",
+   "start": 140.801454,
+   "dur": 4.939636999999999,
+   "lines": [
+    {
+     "spk": "W",
+     "text": "Please... don't let them leave me here.",
+     "file": "/home/claude/swt/vo/epL/e309e76cf87a.wav",
+     "s": 1.4,
+     "e": 3.939637
+    }
+   ],
+   "caps": [
+    [
+     142.201454,
+     145.341091,
+     "Please... don't let them leave me here.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     140.801454
+    ],
+    [
+     "sting",
+     142.201454
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "turn_sarah",
+   "start": 145.741091,
+   "dur": 5.655464,
+   "lines": [
+    {
+     "spk": "S",
+     "text": "Daniel! Who are you talking to?",
+     "file": "/home/claude/swt/vo/epL/76bae072491b.wav",
+     "s": 0.3,
+     "e": 2.3143759999999998
+    },
+    {
+     "spk": "D",
+     "text": "This patient. He needs help.",
+     "file": "/home/claude/swt/vo/epL/c16f539e4698.wav",
+     "s": 2.914376,
+     "e": 4.555464
+    }
+   ],
+   "caps": [
+    [
+     146.04109100000002,
+     148.605467,
+     "Daniel! Who are you talking to?",
+     true
+    ],
+    [
+     148.65546700000002,
+     150.896555,
+     "This patient. He needs help.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "bed_empty",
+   "start": 151.396555,
+   "dur": 10.841542,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "But when I looked back at the bed...",
+     "file": "/home/claude/swt/vo/epL/5a5abe045c14.wav",
+     "s": 0.8,
+     "e": 2.0623810000000002
+    },
+    {
+     "spk": "N",
+     "text": "it was empty.",
+     "file": "/home/claude/swt/vo/epL/c1b53e29d877.wav",
+     "s": 2.662381,
+     "e": 3.303152
+    },
+    {
+     "spk": "N",
+     "text": "The sheets were perfectly made. No dent in the pillow. Nothing. As if no one had ever been there.",
+     "file": "/home/claude/swt/vo/epL/6701c4620485.wav",
+     "s": 3.903152,
+     "e": 9.741542
+    }
+   ],
+   "caps": [
+    [
+     152.19655500000002,
+     154.008936,
+     "But when I looked back at the bed...",
+     false
+    ],
+    [
+     154.05893600000002,
+     155.249707,
+     "it was empty.",
+     false
+    ],
+    [
+     155.299707,
+     156.83612542105266,
+     "The sheets were perfectly made.",
+     false
+    ],
+    [
+     156.83612542105263,
+     158.37254384210527,
+     "No dent in the pillow.",
+     false
+    ],
+    [
+     158.37254384210527,
+     161.738097,
+     "Nothing. As if no one had ever been there.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "hit",
+     154.05893600000002
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "counter2",
+   "start": 162.238097,
+   "dur": 19.688457000000003,
+   "lines": [
+    {
+     "spk": "D",
+     "text": "There was an old man in the last bed. Where did he go?",
+     "file": "/home/claude/swt/vo/epL/67af5e295fc3.wav",
+     "s": 0.3,
+     "e": 3.032018
+    },
+    {
+     "spk": "S",
+     "text": "Daniel... that bed has been empty.",
+     "file": "/home/claude/swt/vo/epL/4573cb11100d.wav",
+     "s": 3.632018,
+     "e": 5.995146999999999
+    },
+    {
+     "spk": "D",
+     "text": "I saw him. He spoke to me.",
+     "file": "/home/claude/swt/vo/epL/c14d7a9511fe.wav",
+     "s": 6.595147,
+     "e": 8.245532
+    },
+    {
+     "spk": "S",
+     "text": "The last patient in that bed died eight years ago.",
+     "file": "/home/claude/swt/vo/epL/dab19aeb065b.wav",
+     "s": 8.845532,
+     "e": 11.500883
+    },
+    {
+     "spk": "N",
+     "text": "I laughed. I thought she was joking. But her face didn't change.",
+     "file": "/home/claude/swt/vo/epL/b2b599fc35ef.wav",
+     "s": 12.100883,
+     "e": 16.081609
+    },
+    {
+     "spk": "S",
+     "text": "He died at 2:17 a.m.",
+     "file": "/home/claude/swt/vo/epL/45da98f1d309.wav",
+     "s": 16.681609,
+     "e": 18.588457000000002
+    }
+   ],
+   "caps": [
+    [
+     162.53809700000002,
+     164.00918361538464,
+     "There was an old man in the",
+     true
+    ],
+    [
+     164.00918361538461,
+     165.820115,
+     "last bed. Where did he go?",
+     true
+    ],
+    [
+     165.870115,
+     168.783244,
+     "Daniel... that bed has been empty.",
+     true
+    ],
+    [
+     168.833244,
+     171.033629,
+     "I saw him. He spoke to me.",
+     true
+    ],
+    [
+     171.083629,
+     172.9423747,
+     "The last patient in that bed died",
+     true
+    ],
+    [
+     172.94237470000002,
+     174.28898,
+     "eight years ago.",
+     true
+    ],
+    [
+     174.33898000000002,
+     176.6610701666667,
+     "I laughed. I thought she was joking.",
+     false
+    ],
+    [
+     176.6610701666667,
+     178.869706,
+     "But her face didn't change.",
+     false
+    ],
+    [
+     178.91970600000002,
+     181.426554,
+     "He died at 2:17 a.m.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "watch",
+   "start": 181.926554,
+   "dur": 4.6207259999999994,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I looked at my watch.",
+     "file": "/home/claude/swt/vo/epL/bbafed16fb07.wav",
+     "s": 0.3,
+     "e": 1.265669
+    },
+    {
+     "spk": "N",
+     "text": "It was 2:17.",
+     "file": "/home/claude/swt/vo/epL/2cf3c4bef188.wav",
+     "s": 1.865669,
+     "e": 3.020726
+    }
+   ],
+   "caps": [
+    [
+     182.22655400000002,
+     183.742223,
+     "I looked at my watch.",
+     false
+    ],
+    [
+     183.792223,
+     185.54728,
+     "It was 2:17.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     183.792223
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "corridor_walk",
+   "start": 186.54728,
+   "dur": 8.805191999999998,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I didn't say another word. I packed up my tools and walked out of Ward 7 without looking back.",
+     "file": "/home/claude/swt/vo/epL/86963e49bc1c.wav",
+     "s": 0.3,
+     "e": 5.361723
+    },
+    {
+     "spk": "N",
+     "text": "That night, I didn't sleep at all.",
+     "file": "/home/claude/swt/vo/epL/672637c488b0.wav",
+     "s": 5.961722999999999,
+     "e": 7.805191999999999
+    }
+   ],
+   "caps": [
+    [
+     186.84728,
+     188.17931236842105,
+     "I didn't say another word.",
+     false
+    ],
+    [
+     188.17931236842105,
+     190.04415768421052,
+     "I packed up my tools and walked",
+     false
+    ],
+    [
+     190.04415768421052,
+     192.459003,
+     "out of Ward 7 without looking back.",
+     false
+    ],
+    [
+     192.509003,
+     194.952472,
+     "That night, I didn't sleep at all.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "chapter",
+   "start": 195.352472,
+   "dur": 3.7,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "hit",
+     195.452472
+    ]
+   ],
+   "card": "CHAPTER TWO|THE CALL"
+  },
+  {
+   "shot": "maint",
+   "start": 199.052472,
+   "dur": 12.606191,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "The next day, I tried to forget it. I told myself I was exhausted. That I'd seen a shadow in the bad light.",
+     "file": "/home/claude/swt/vo/epL/9524bbf74712.wav",
+     "s": 0.3,
+     "e": 6.530635
+    },
+    {
+     "spk": "N",
+     "text": "But the next night, alone in the maintenance room, the internal phone rang.",
+     "file": "/home/claude/swt/vo/epL/e7f9e405c633.wav",
+     "s": 7.130635,
+     "e": 10.806191
+    }
+   ],
+   "caps": [
+    [
+     199.352472,
+     201.2487522173913,
+     "The next day, I tried to forget",
+     false
+    ],
+    [
+     201.24875221739129,
+     203.1450324347826,
+     "it. I told myself I was exhausted.",
+     false
+    ],
+    [
+     203.1450324347826,
+     206.133107,
+     "That I'd seen a shadow in the bad light.",
+     false
+    ],
+    [
+     206.183107,
+     208.16225253846156,
+     "But the next night, alone in the",
+     false
+    ],
+    [
+     208.16225253846153,
+     210.45866299999997,
+     "maintenance room, the internal phone rang.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "ring",
+     206.58310699999998
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "maint_phone",
+   "start": 211.658663,
+   "dur": 12.322199999999999,
+   "lines": [
+    {
+     "spk": "D",
+     "text": "Maintenance, Daniel speaking.",
+     "file": "/home/claude/swt/vo/epL/ba5287e4b071.wav",
+     "s": 0.3,
+     "e": 1.922472
+    },
+    {
+     "spk": "N",
+     "text": "No answer. Just... breathing.",
+     "file": "/home/claude/swt/vo/epL/53c06ee03f80.wav",
+     "s": 2.5224719999999996,
+     "e": 4.590477
+    },
+    {
+     "spk": "WP",
+     "text": "Daniel... help me.",
+     "file": "/home/claude/swt/vo/epL/63449e120da7.wav",
+     "s": 5.190477,
+     "e": 6.697120999999999
+    },
+    {
+     "spk": "D",
+     "text": "Who is this?",
+     "file": "/home/claude/swt/vo/epL/3bbe2c21a9ec.wav",
+     "s": 7.297121,
+     "e": 7.949184
+    },
+    {
+     "spk": "WP",
+     "text": "I'm still here.",
+     "file": "/home/claude/swt/vo/epL/253af52d3e48.wav",
+     "s": 8.549184,
+     "e": 9.564105
+    },
+    {
+     "spk": "N",
+     "text": "Then the line went dead.",
+     "file": "/home/claude/swt/vo/epL/e377a1dbe6bd.wav",
+     "s": 10.164105,
+     "e": 11.222199999999999
+    }
+   ],
+   "caps": [
+    [
+     211.958663,
+     214.13113499999997,
+     "Maintenance, Daniel speaking.",
+     true
+    ],
+    [
+     214.18113499999998,
+     216.79913999999997,
+     "No answer. Just... breathing.",
+     false
+    ],
+    [
+     216.84913999999998,
+     218.90578399999998,
+     "Daniel... help me.",
+     true
+    ],
+    [
+     218.955784,
+     220.15784699999998,
+     "Who is this?",
+     true
+    ],
+    [
+     220.207847,
+     221.77276799999999,
+     "I'm still here.",
+     true
+    ],
+    [
+     221.822768,
+     223.480863,
+     "Then the line went dead.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "breath",
+     214.381135
+    ],
+    [
+     "hangup",
+     221.80784699999998
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "phone_display",
+   "start": 223.980863,
+   "dur": 4.759342,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I checked the caller ID. The call had come from Ward 7.",
+     "file": "/home/claude/swt/vo/epL/ff6c093d09d8.wav",
+     "s": 0.5,
+     "e": 3.759342
+    }
+   ],
+   "caps": [
+    [
+     224.480863,
+     225.83892216666666,
+     "I checked the caller ID.",
+     false
+    ],
+    [
+     225.83892216666666,
+     228.340205,
+     "The call had come from Ward 7.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     224.380863
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "corridor_walk",
+   "start": 228.740205,
+   "dur": 2.038141,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I ran straight there.",
+     "file": "/home/claude/swt/vo/epL/ccac26a4d008.wav",
+     "s": 0.3,
+     "e": 1.238141
+    }
+   ],
+   "caps": [
+    [
+     229.04020500000001,
+     230.578346,
+     "I ran straight there.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "counter3",
+   "start": 230.778346,
+   "dur": 9.053469,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Sarah was at the counter. She swore nobody had called from the ward. But when I told her what I'd heard... she went pale.",
+     "file": "/home/claude/swt/vo/epL/3eaaa6ce1b07.wav",
+     "s": 0.3,
+     "e": 6.767256
+    },
+    {
+     "spk": "S",
+     "text": "Come with me.",
+     "file": "/home/claude/swt/vo/epL/381ca5912cbb.wav",
+     "s": 7.367255999999999,
+     "e": 7.953468999999999
+    }
+   ],
+   "caps": [
+    [
+     231.078346,
+     232.425691,
+     "Sarah was at the counter.",
+     false
+    ],
+    [
+     232.425691,
+     234.311974,
+     "She swore nobody had called from the",
+     false
+    ],
+    [
+     234.311974,
+     236.19825699999998,
+     "ward. But when I told her what",
+     false
+    ],
+    [
+     236.198257,
+     238.09560199999999,
+     "I'd heard... she went pale.",
+     false
+    ],
+    [
+     238.145602,
+     239.33181499999998,
+     "Come with me.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "records",
+   "start": 239.831815,
+   "dur": 11.980817,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "She led me down to the old records room. Shelves and shelves of files... of patients long gone.",
+     "file": "/home/claude/swt/vo/epL/5b19d3200e77.wav",
+     "s": 0.3,
+     "e": 5.7435149999999995
+    },
+    {
+     "spk": "N",
+     "text": "The air smelled of dust and old paper. Sarah didn't say a word the whole way down.",
+     "file": "/home/claude/swt/vo/epL/78aab5d45840.wav",
+     "s": 6.343514999999999,
+     "e": 10.880817
+    }
+   ],
+   "caps": [
+    [
+     240.13181500000002,
+     242.2487375,
+     "She led me down to the old",
+     false
+    ],
+    [
+     242.2487375,
+     244.36566,
+     "records room. Shelves and shelves of files...",
+     false
+    ],
+    [
+     244.36566,
+     246.12533,
+     "of patients long gone.",
+     false
+    ],
+    [
+     246.17533,
+     248.0436308235294,
+     "The air smelled of dust and old",
+     false
+    ],
+    [
+     248.0436308235294,
+     249.91193164705882,
+     "paper. Sarah didn't say a word the",
+     false
+    ],
+    [
+     249.91193164705882,
+     251.31263199999998,
+     "whole way down.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "file",
+   "start": 251.812632,
+   "dur": 17.155283,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "From the bottom shelf, she pulled out a brown file. William Wilson. Seventy-two years old. Heart failure. Died in Bed 12, eight years ago.",
+     "file": "/home/claude/swt/vo/epL/899740dd1b04.wav",
+     "s": 0.3,
+     "e": 9.413923
+    },
+    {
+     "spk": "N",
+     "text": "The last note in his file said he kept asking the nurses to call his daughter.",
+     "file": "/home/claude/swt/vo/epL/4735605a5cfa.wav",
+     "s": 10.013923,
+     "e": 13.813763999999999
+    },
+    {
+     "spk": "N",
+     "text": "Her name... was Sarah Wilson.",
+     "file": "/home/claude/swt/vo/epL/8e34956cd898.wav",
+     "s": 14.413764,
+     "e": 16.055283
+    }
+   ],
+   "caps": [
+    [
+     252.11263200000002,
+     254.77085954166668,
+     "From the bottom shelf, she pulled out",
+     false
+    ],
+    [
+     254.77085954166668,
+     256.6695935,
+     "a brown file. William Wilson.",
+     false
+    ],
+    [
+     256.6695935,
+     258.56832745833333,
+     "Seventy-two years old. Heart failure.",
+     false
+    ],
+    [
+     258.56832745833333,
+     261.776555,
+     "Died in Bed 12, eight years ago.",
+     false
+    ],
+    [
+     261.826555,
+     263.4889854375,
+     "The last note in his file said",
+     false
+    ],
+    [
+     263.4889854375,
+     266.176396,
+     "he kept asking the nurses to call his daughter.",
+     false
+    ],
+    [
+     266.226396,
+     268.46791500000006,
+     "Her name... was Sarah Wilson.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     266.226396
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "sarah_sit",
+   "start": 268.967915,
+   "dur": 9.075579,
+   "lines": [
+    {
+     "spk": "D",
+     "text": "Sarah... is this your father?",
+     "file": "/home/claude/swt/vo/epL/5ce2f8c98b26.wav",
+     "s": 0.3,
+     "e": 1.724218
+    },
+    {
+     "spk": "N",
+     "text": "She sat down slowly. For a long time, she didn't say anything.",
+     "file": "/home/claude/swt/vo/epL/e15e6f273482.wav",
+     "s": 2.3242179999999997,
+     "e": 6.239184
+    },
+    {
+     "spk": "N",
+     "text": "Then she told me everything.",
+     "file": "/home/claude/swt/vo/epL/b51065d73ed1.wav",
+     "s": 6.8391839999999995,
+     "e": 7.975579
+    }
+   ],
+   "caps": [
+    [
+     269.267915,
+     271.24213299999997,
+     "Sarah... is this your father?",
+     true
+    ],
+    [
+     271.292133,
+     272.5971216666666,
+     "She sat down slowly.",
+     false
+    ],
+    [
+     272.5971216666667,
+     275.757099,
+     "For a long time, she didn't say anything.",
+     false
+    ],
+    [
+     275.807099,
+     277.543494,
+     "Then she told me everything.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "chapter",
+   "start": 278.043494,
+   "dur": 3.7,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "hit",
+     278.14349400000003
+    ]
+   ],
+   "card": "CHAPTER THREE|EIGHT YEARS AGO"
+  },
+  {
+   "shot": "flash_sarah",
+   "start": 281.743494,
+   "dur": 17.835963,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Eight years ago, Sarah was a trainee nurse at this same hospital. Her father was admitted with a weak heart.",
+     "file": "/home/claude/swt/vo/epL/ae6fdccf8dc7.wav",
+     "s": 0.3,
+     "e": 6.415646
+    },
+    {
+     "spk": "N",
+     "text": "On the night he died, she was working a double shift... on another ward.",
+     "file": "/home/claude/swt/vo/epL/4fe2b7b7471b.wav",
+     "s": 7.015645999999999,
+     "e": 10.652289999999999
+    },
+    {
+     "spk": "N",
+     "text": "Every time she tried to leave, another emergency came in. Another patient. Another alarm.",
+     "file": "/home/claude/swt/vo/epL/06b8e9609634.wav",
+     "s": 11.252289999999999,
+     "e": 16.735962999999998
+    }
+   ],
+   "caps": [
+    [
+     282.043494,
+     284.1839701,
+     "Eight years ago, Sarah was a trainee",
+     false
+    ],
+    [
+     284.1839701,
+     285.7128816,
+     "nurse at this same hospital.",
+     false
+    ],
+    [
+     285.7128816,
+     288.70914,
+     "Her father was admitted with a weak heart.",
+     false
+    ],
+    [
+     288.75914,
+     290.577462,
+     "On the night he died, she was",
+     false
+    ],
+    [
+     290.57746199999997,
+     291.6165031428571,
+     "working a double shift...",
+     false
+    ],
+    [
+     291.61650314285714,
+     292.945784,
+     "on another ward.",
+     false
+    ],
+    [
+     292.995784,
+     295.7376205,
+     "Every time she tried to leave, another",
+     false
+    ],
+    [
+     295.7376205,
+     299.079457,
+     "emergency came in. Another patient. Another alarm.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "flash_bed",
+   "start": 299.579457,
+   "dur": 16.572881,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "He kept asking for her. Again and again.",
+     "file": "/home/claude/swt/vo/epL/b854cddc1371.wav",
+     "s": 0.3,
+     "e": 3.13542
+    },
+    {
+     "spk": "N",
+     "text": "She never made it to his side.",
+     "file": "/home/claude/swt/vo/epL/2ccb6d4ab371.wav",
+     "s": 3.73542,
+     "e": 5.143357
+    },
+    {
+     "spk": "N",
+     "text": "The nurse on duty wrote down his last words in his file. He just kept saying her name.",
+     "file": "/home/claude/swt/vo/epL/0969e643a77d.wav",
+     "s": 5.743357,
+     "e": 10.450545
+    },
+    {
+     "spk": "N",
+     "text": "At 2:17 a.m., William Wilson died alone. In Bed 12.",
+     "file": "/home/claude/swt/vo/epL/597d6b9a469b.wav",
+     "s": 11.050545,
+     "e": 15.372881
+    }
+   ],
+   "caps": [
+    [
+     299.879457,
+     301.6515945,
+     "He kept asking for her.",
+     false
+    ],
+    [
+     301.6515945,
+     303.26487699999996,
+     "Again and again.",
+     false
+    ],
+    [
+     303.31487699999997,
+     305.272814,
+     "She never made it to his side.",
+     false
+    ],
+    [
+     305.322814,
+     307.1533871111111,
+     "The nurse on duty wrote down his",
+     false
+    ],
+    [
+     307.1533871111111,
+     308.46093933333333,
+     "last words in his file.",
+     false
+    ],
+    [
+     308.46093933333333,
+     310.580002,
+     "He just kept saying her name.",
+     false
+    ],
+    [
+     310.630002,
+     313.6556372,
+     "At 2:17 a.m., William Wilson died alone.",
+     false
+    ],
+    [
+     313.6556372,
+     315.552338,
+     "In Bed 12.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     299.97945699999997
+    ],
+    [
+     "sting",
+     305.322814
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "sarah_close",
+   "start": 316.152338,
+   "dur": 13.632992999999999,
+   "lines": [
+    {
+     "spk": "S",
+     "text": "I couldn't face Ward 7 after that. Not once in eight years.",
+     "file": "/home/claude/swt/vo/epL/f4193eb062ee.wav",
+     "s": 0.3,
+     "e": 4.222676
+    },
+    {
+     "spk": "S",
+     "text": "Last night was the first time. Someone called in sick... and they sent me.",
+     "file": "/home/claude/swt/vo/epL/e2ec2d70e986.wav",
+     "s": 4.8226759999999995,
+     "e": 9.264263
+    },
+    {
+     "spk": "S",
+     "text": "I've spent eight years wondering if he was angry with me.",
+     "file": "/home/claude/swt/vo/epL/ef89c9d6e2b4.wav",
+     "s": 9.864263,
+     "e": 12.532993
+    }
+   ],
+   "caps": [
+    [
+     316.452338,
+     318.74056566666667,
+     "I couldn't face Ward 7 after that.",
+     true
+    ],
+    [
+     318.74056566666667,
+     320.925014,
+     "Not once in eight years.",
+     true
+    ],
+    [
+     320.975014,
+     322.87855128571425,
+     "Last night was the first time.",
+     true
+    ],
+    [
+     322.87855128571425,
+     324.14757614285713,
+     "Someone called in sick...",
+     true
+    ],
+    [
+     324.14757614285713,
+     325.96660099999997,
+     "and they sent me.",
+     true
+    ],
+    [
+     326.016601,
+     327.7148837272727,
+     "I've spent eight years wondering if he",
+     true
+    ],
+    [
+     327.7148837272727,
+     329.285331,
+     "was angry with me.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "records_phone",
+   "start": 329.785331,
+   "dur": 13.439114999999997,
+   "lines": [
+    {
+     "spk": "S",
+     "text": "Hello?",
+     "file": "/home/claude/swt/vo/epL/c6a7358ce402.wav",
+     "s": 1.6,
+     "e": 1.9341720000000002
+    },
+    {
+     "spk": "N",
+     "text": "Her face went white. Her hands started shaking. Then I heard it too... an old man's voice, coming from the phone.",
+     "file": "/home/claude/swt/vo/epL/de26092511bb.wav",
+     "s": 2.534172,
+     "e": 9.175011
+    },
+    {
+     "spk": "WP",
+     "text": "Sarah... why didn't you come that night?",
+     "file": "/home/claude/swt/vo/epL/7b3cf99a6ed8.wav",
+     "s": 9.775011,
+     "e": 12.239114999999998
+    }
+   ],
+   "caps": [
+    [
+     331.385331,
+     332.269503,
+     "Hello?",
+     true
+    ],
+    [
+     332.319503,
+     333.5844247142857,
+     "Her face went white.",
+     false
+    ],
+    [
+     333.5844247142857,
+     334.84934642857144,
+     "Her hands started shaking.",
+     false
+    ],
+    [
+     334.84934642857144,
+     336.4304985714286,
+     "Then I heard it too...",
+     false
+    ],
+    [
+     336.43049857142853,
+     339.510342,
+     "an old man's voice, coming from the phone.",
+     false
+    ],
+    [
+     339.560342,
+     342.62444600000003,
+     "Sarah... why didn't you come that night?",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "ring",
+     329.785331
+    ],
+    [
+     "drop",
+     340.16034199999996
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "pa",
+   "start": 343.224446,
+   "dur": 6.809750999999999,
+   "lines": [
+    {
+     "spk": "PA",
+     "text": "Nurse Sarah, please return to Bed 12. Your patient is waiting.",
+     "file": "/home/claude/swt/vo/epL/df6afd66d18a.wav",
+     "s": 1.0,
+     "e": 6.009751
+    }
+   ],
+   "caps": [
+    [
+     344.224446,
+     347.4124693636364,
+     "Nurse Sarah, please return to Bed 12.",
+     true
+    ],
+    [
+     347.4124693636364,
+     349.834197,
+     "Your patient is waiting.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "chime",
+     343.324446
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "sarah_close",
+   "start": 350.034197,
+   "dur": 4.293514999999999,
+   "lines": [
+    {
+     "spk": "S",
+     "text": "Daniel... I'm not on duty in Ward 7 tonight.",
+     "file": "/home/claude/swt/vo/epL/865737c5fc4d.wav",
+     "s": 0.3,
+     "e": 3.2935149999999997
+    }
+   ],
+   "caps": [
+    [
+     350.334197,
+     353.92771200000004,
+     "Daniel... I'm not on duty in Ward 7 tonight.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "chapter",
+   "start": 354.327712,
+   "dur": 3.7,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "hit",
+     354.42771200000004
+    ]
+   ],
+   "card": "CHAPTER FOUR|BED 12"
+  },
+  {
+   "shot": "ward_walk2",
+   "start": 358.027712,
+   "dur": 7.320385,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "We went to Ward 7 together. The light at the end of the corridor was flickering again... just like the night before.",
+     "file": "/home/claude/swt/vo/epL/d8d4daabc926.wav",
+     "s": 0.3,
+     "e": 6.220384999999999
+    }
+   ],
+   "caps": [
+    [
+     358.327712,
+     359.94236245454545,
+     "We went to Ward 7 together.",
+     false
+    ],
+    [
+     359.94236245454545,
+     361.82612131818183,
+     "The light at the end of the",
+     false
+    ],
+    [
+     361.82612131818183,
+     362.90255495454545,
+     "corridor was flickering again...",
+     false
+    ],
+    [
+     362.90255495454545,
+     364.848097,
+     "just like the night before.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "flicker",
+     358.027712
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "bed_sitting",
+   "start": 365.348097,
+   "dur": 4.931202,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "And on Bed 12...",
+     "file": "/home/claude/swt/vo/epL/643d6b9c7fec.wav",
+     "s": 0.4,
+     "e": 1.243515
+    },
+    {
+     "spk": "N",
+     "text": "the old man was sitting up.",
+     "file": "/home/claude/swt/vo/epL/522d23cc0cb0.wav",
+     "s": 1.843515,
+     "e": 3.131202
+    }
+   ],
+   "caps": [
+    [
+     365.748097,
+     367.141612,
+     "And on Bed 12...",
+     false
+    ],
+    [
+     367.191612,
+     369.07929900000005,
+     "the old man was sitting up.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     367.791612
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "reunion",
+   "start": 370.279299,
+   "dur": 15.503198000000001,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "This time, I could see his face clearly. William Wilson.",
+     "file": "/home/claude/swt/vo/epL/0b314857855e.wav",
+     "s": 0.4,
+     "e": 3.857755
+    },
+    {
+     "spk": "W",
+     "text": "You came... at last.",
+     "file": "/home/claude/swt/vo/epL/61e41aaac5f7.wav",
+     "s": 4.457755000000001,
+     "e": 6.495760000000001
+    },
+    {
+     "spk": "S",
+     "text": "Dad...?",
+     "file": "/home/claude/swt/vo/epL/f135372f2451.wav",
+     "s": 7.09576,
+     "e": 7.443969
+    },
+    {
+     "spk": "N",
+     "text": "Sarah's hands were shaking. Her voice was barely a whisper.",
+     "file": "/home/claude/swt/vo/epL/f2c5cdc19d02.wav",
+     "s": 8.043969,
+     "e": 11.396645000000001
+    },
+    {
+     "spk": "W",
+     "text": "I've waited for you for so long.",
+     "file": "/home/claude/swt/vo/epL/86e627f49d1f.wav",
+     "s": 11.996645000000001,
+     "e": 14.403198000000001
+    }
+   ],
+   "caps": [
+    [
+     370.67929899999996,
+     373.0997275,
+     "This time, I could see his face",
+     false
+    ],
+    [
+     373.0997275,
+     374.687054,
+     "clearly. William Wilson.",
+     false
+    ],
+    [
+     374.737054,
+     377.32505899999995,
+     "You came... at last.",
+     true
+    ],
+    [
+     377.37505899999996,
+     378.273268,
+     "Dad...?",
+     true
+    ],
+    [
+     378.323268,
+     379.66433839999996,
+     "Sarah's hands were shaking.",
+     false
+    ],
+    [
+     379.66433839999996,
+     382.22594399999997,
+     "Her voice was barely a whisper.",
+     false
+    ],
+    [
+     382.275944,
+     385.282497,
+     "I've waited for you for so long.",
+     true
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "sarah_walks",
+   "start": 385.782497,
+   "dur": 7.120227,
+   "lines": [
+    {
+     "spk": "D",
+     "text": "Sarah, don't!",
+     "file": "/home/claude/swt/vo/epL/d1bf1d2650fa.wav",
+     "s": 0.3,
+     "e": 1.229796
+    },
+    {
+     "spk": "N",
+     "text": "She didn't listen. She walked straight toward him, tears running down her face.",
+     "file": "/home/claude/swt/vo/epL/9887137389c7.wav",
+     "s": 1.829796,
+     "e": 6.020227
+    }
+   ],
+   "caps": [
+    [
+     386.082497,
+     387.56229299999995,
+     "Sarah, don't!",
+     true
+    ],
+    [
+     387.61229299999997,
+     389.8686789230769,
+     "She didn't listen. She walked straight toward",
+     false
+    ],
+    [
+     389.8686789230769,
+     392.40272400000003,
+     "him, tears running down her face.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "blackout",
+   "start": 392.902724,
+   "dur": 10.756167999999999,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Then every light in the ward went out.",
+     "file": "/home/claude/swt/vo/epL/5ee675056f69.wav",
+     "s": 0.5,
+     "e": 2.119683
+    },
+    {
+     "spk": "N",
+     "text": "Something hit the floor. Sarah was crying.",
+     "file": "/home/claude/swt/vo/epL/4c13228ce843.wav",
+     "s": 2.719683,
+     "e": 5.071565
+    },
+    {
+     "spk": "W",
+     "text": "Don't be afraid. I just want to go home.",
+     "file": "/home/claude/swt/vo/epL/ad4b2cb261ea.wav",
+     "s": 5.671564999999999,
+     "e": 9.656168
+    }
+   ],
+   "caps": [
+    [
+     393.402724,
+     395.57240699999994,
+     "Then every light in the ward went out.",
+     false
+    ],
+    [
+     395.62240699999995,
+     396.96633957142853,
+     "Something hit the floor.",
+     false
+    ],
+    [
+     396.96633957142853,
+     398.52428899999995,
+     "Sarah was crying.",
+     false
+    ],
+    [
+     398.57428899999996,
+     403.158892,
+     "Don't be afraid. I just want to go home.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "powerdown",
+     393.202724
+    ],
+    [
+     "drop",
+     395.62240699999995
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "lights_back",
+   "start": 403.658892,
+   "dur": 6.909660000000001,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "A few seconds later, the lights came back on.",
+     "file": "/home/claude/swt/vo/epL/7284576d7ffb.wav",
+     "s": 0.4,
+     "e": 2.7568479999999997
+    },
+    {
+     "spk": "N",
+     "text": "The bed was empty. Sarah was on the floor.",
+     "file": "/home/claude/swt/vo/epL/9aac023b5f74.wav",
+     "s": 3.356848,
+     "e": 5.80966
+    }
+   ],
+   "caps": [
+    [
+     404.05889199999996,
+     406.96574,
+     "A few seconds later, the lights came back on.",
+     false
+    ],
+    [
+     407.01574,
+     408.1058786666667,
+     "The bed was empty.",
+     false
+    ],
+    [
+     408.1058786666666,
+     410.06855199999995,
+     "Sarah was on the floor.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "powerup",
+     403.658892
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "photo",
+   "start": 410.56855199999995,
+   "dur": 18.253152,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "On the pillow, there was an old photograph. A little girl... sitting with her father.",
+     "file": "/home/claude/swt/vo/epL/51312c713a39.wav",
+     "s": 0.3,
+     "e": 4.972132
+    },
+    {
+     "spk": "N",
+     "text": "On the back, someone had written: For Sarah. Dad is always waiting.",
+     "file": "/home/claude/swt/vo/epL/46e3e093bea0.wav",
+     "s": 5.572132,
+     "e": 9.796395
+    },
+    {
+     "spk": "N",
+     "text": "Sarah held it against her chest and cried. I didn't know what to say. So I just sat beside her... until the sun came up.",
+     "file": "/home/claude/swt/vo/epL/70d69961e298.wav",
+     "s": 10.396394999999998,
+     "e": 17.253152
+    }
+   ],
+   "caps": [
+    [
+     410.86855199999997,
+     413.04888026666663,
+     "On the pillow, there was an old",
+     false
+    ],
+    [
+     413.04888026666663,
+     414.2947821333333,
+     "photograph. A little girl...",
+     false
+    ],
+    [
+     414.2947821333333,
+     416.09068399999995,
+     "sitting with her father.",
+     false
+    ],
+    [
+     416.14068399999996,
+     418.6048374166666,
+     "On the back, someone had written: For",
+     false
+    ],
+    [
+     418.6048374166666,
+     420.9149469999999,
+     "Sarah. Dad is always waiting.",
+     false
+    ],
+    [
+     420.96494699999994,
+     422.8848389599999,
+     "Sarah held it against her chest and",
+     false
+    ],
+    [
+     422.88483895999997,
+     424.80473091999994,
+     "cried. I didn't know what to say.",
+     false
+    ],
+    [
+     424.80473091999994,
+     426.4503525999999,
+     "So I just sat beside her...",
+     false
+    ],
+    [
+     426.4503526,
+     428.421704,
+     "until the sun came up.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "chapter",
+   "start": 428.82170399999995,
+   "dur": 3.7,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "hit",
+     428.921704
+    ]
+   ],
+   "card": "CHAPTER FIVE|THE FOOTAGE"
+  },
+  {
+   "shot": "cctv_room",
+   "start": 432.52170399999994,
+   "dur": 14.483537,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "The next morning, I asked Robert, the security guard, to pull up the CCTV from Ward 7.",
+     "file": "/home/claude/swt/vo/epL/a14968b407f6.wav",
+     "s": 0.3,
+     "e": 5.896961
+    },
+    {
+     "spk": "N",
+     "text": "I needed to know I wasn't losing my mind.",
+     "file": "/home/claude/swt/vo/epL/ae3b668b2661.wav",
+     "s": 6.496961,
+     "e": 8.39619
+    },
+    {
+     "spk": "N",
+     "text": "Robert didn't ask any questions. He just looked at me... like he already knew something.",
+     "file": "/home/claude/swt/vo/epL/922d64a3aec8.wav",
+     "s": 8.99619,
+     "e": 13.383537
+    }
+   ],
+   "caps": [
+    [
+     432.82170399999995,
+     435.1263349999999,
+     "The next morning, I asked Robert, the",
+     false
+    ],
+    [
+     435.1263349999999,
+     437.4309659999999,
+     "security guard, to pull up the CCTV",
+     false
+    ],
+    [
+     437.43096599999996,
+     438.96866499999993,
+     "from Ward 7.",
+     false
+    ],
+    [
+     439.01866499999994,
+     441.46789399999994,
+     "I needed to know I wasn't losing my mind.",
+     false
+    ],
+    [
+     441.51789399999996,
+     442.98034299999995,
+     "Robert didn't ask any questions.",
+     false
+    ],
+    [
+     442.98034299999995,
+     444.44279199999994,
+     "He just looked at me...",
+     false
+    ],
+    [
+     444.44279199999994,
+     446.50524099999996,
+     "like he already knew something.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "cctv1",
+   "start": 447.00524099999996,
+   "dur": 18.15449,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "At first, everything looked normal. Me walking into the ward. Me talking to someone.",
+     "file": "/home/claude/swt/vo/epL/f3b15057d5f8.wav",
+     "s": 0.3,
+     "e": 5.385759999999999
+    },
+    {
+     "spk": "N",
+     "text": "But I was talking to no one. Sarah wasn't on the footage. Not once. Not that night... and not the night before.",
+     "file": "/home/claude/swt/vo/epL/eaa5314eb4bf.wav",
+     "s": 5.985759999999999,
+     "e": 12.645601
+    },
+    {
+     "spk": "N",
+     "text": "I just stood beside Bed 12... for almost twenty minutes.",
+     "file": "/home/claude/swt/vo/epL/ad1ec1dcfcc1.wav",
+     "s": 13.245600999999999,
+     "e": 17.054489999999998
+    }
+   ],
+   "caps": [
+    [
+     447.30524099999997,
+     449.1215838571428,
+     "At first, everything looked normal.",
+     false
+    ],
+    [
+     449.1215838571428,
+     450.93792671428565,
+     "Me walking into the ward.",
+     false
+    ],
+    [
+     450.93792671428565,
+     452.94100099999997,
+     "Me talking to someone.",
+     false
+    ],
+    [
+     452.991001,
+     455.1100413181818,
+     "But I was talking to no one.",
+     false
+    ],
+    [
+     455.1100413181818,
+     456.6236415454545,
+     "Sarah wasn't on the footage.",
+     false
+    ],
+    [
+     456.6236415454545,
+     458.13724177272724,
+     "Not once. Not that night...",
+     false
+    ],
+    [
+     458.13724177272724,
+     460.20084199999997,
+     "and not the night before.",
+     false
+    ],
+    [
+     460.250842,
+     462.5361754,
+     "I just stood beside Bed 12...",
+     false
+    ],
+    [
+     462.53617539999993,
+     464.65973099999997,
+     "for almost twenty minutes.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "static",
+     447.00524099999996
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "cctv2",
+   "start": 465.15973099999997,
+   "dur": 12.688526,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Then Robert checked the corridor camera. A few seconds after I walked in... an old man appeared, right behind me.",
+     "file": "/home/claude/swt/vo/epL/4c723084f258.wav",
+     "s": 0.3,
+     "e": 6.8541039999999995
+    },
+    {
+     "spk": "N",
+     "text": "Robert zoomed in. And that's when we saw it. The old man had no shadow.",
+     "file": "/home/claude/swt/vo/epL/56b229849014.wav",
+     "s": 7.454103999999999,
+     "e": 11.688526
+    }
+   ],
+   "caps": [
+    [
+     465.459731,
+     467.42596219999996,
+     "Then Robert checked the corridor camera.",
+     false
+    ],
+    [
+     467.42596219999996,
+     469.71989859999996,
+     "A few seconds after I walked in...",
+     false
+    ],
+    [
+     469.71989859999996,
+     472.5638349999999,
+     "an old man appeared, right behind me.",
+     false
+    ],
+    [
+     472.61383499999994,
+     474.5898985999999,
+     "Robert zoomed in. And that's when we",
+     false
+    ],
+    [
+     474.58989859999997,
+     477.448257,
+     "saw it. The old man had no shadow.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "static",
+     465.15973099999997
+    ],
+    [
+     "sting",
+     475.21383499999996
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "maint",
+   "start": 477.848257,
+   "dur": 9.403832000000001,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "I quit a few days later. I never went back to that hospital.",
+     "file": "/home/claude/swt/vo/epL/745c561ae3d4.wav",
+     "s": 0.3,
+     "e": 3.5299769999999997
+    },
+    {
+     "spk": "N",
+     "text": "I didn't give a reason. I just handed in my keys... and walked out into the morning light.",
+     "file": "/home/claude/swt/vo/epL/c48918a16bc3.wav",
+     "s": 4.129977,
+     "e": 8.603832
+    }
+   ],
+   "caps": [
+    [
+     478.148257,
+     479.6390156153846,
+     "I quit a few days later.",
+     false
+    ],
+    [
+     479.6390156153846,
+     481.928234,
+     "I never went back to that hospital.",
+     false
+    ],
+    [
+     481.978234,
+     483.22097149999996,
+     "I didn't give a reason.",
+     false
+    ],
+    [
+     483.2209715,
+     484.7122565,
+     "I just handed in my keys...",
+     false
+    ],
+    [
+     484.71225649999997,
+     487.05208899999997,
+     "and walked out into the morning light.",
+     false
+    ]
+   ],
+   "sfx": [],
+   "card": null
+  },
+  {
+   "shot": "home",
+   "start": 487.252089,
+   "dur": 5.768413,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "But about three weeks later, my phone rang.",
+     "file": "/home/claude/swt/vo/epL/bb6f14a57e13.wav",
+     "s": 0.3,
+     "e": 2.5302719999999996
+    },
+    {
+     "spk": "N",
+     "text": "It was the hospital.",
+     "file": "/home/claude/swt/vo/epL/0da0fa608a6a.wav",
+     "s": 3.1302719999999997,
+     "e": 3.968413
+    }
+   ],
+   "caps": [
+    [
+     487.552089,
+     490.332361,
+     "But about three weeks later, my phone rang.",
+     false
+    ],
+    [
+     490.382361,
+     491.82050200000003,
+     "It was the hospital.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "ring",
+     490.982361
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "home_phone",
+   "start": 493.020502,
+   "dur": 22.944989000000003,
+   "lines": [
+    {
+     "spk": "NP",
+     "text": "Hello, is this Daniel? I'm calling from Ward 7. Do you remember a patient named William Wilson?",
+     "file": "/home/claude/swt/vo/epL/377e3273c216.wav",
+     "s": 0.3,
+     "e": 7.785556
+    },
+    {
+     "spk": "N",
+     "text": "I couldn't answer. She told me that last night, a new patient was admitted to Bed 12. An old man. He wouldn't speak to anyone.",
+     "file": "/home/claude/swt/vo/epL/297735306a55.wav",
+     "s": 8.385556000000001,
+     "e": 16.122019
+    },
+    {
+     "spk": "N",
+     "text": "He just kept asking for someone named Daniel.",
+     "file": "/home/claude/swt/vo/epL/0b015b3987f3.wav",
+     "s": 16.722019000000003,
+     "e": 18.805647000000004
+    },
+    {
+     "spk": "NP",
+     "text": "He said... someone still hasn't gone home.",
+     "file": "/home/claude/swt/vo/epL/de61d40729e6.wav",
+     "s": 19.405647000000002,
+     "e": 21.944989000000003
+    }
+   ],
+   "caps": [
+    [
+     493.32050200000003,
+     495.0818092941177,
+     "Hello, is this Daniel?",
+     true
+    ],
+    [
+     495.08180929411765,
+     497.2834434117647,
+     "I'm calling from Ward 7.",
+     true
+    ],
+    [
+     497.2834434117647,
+     501.356058,
+     "Do you remember a patient named William Wilson?",
+     true
+    ],
+    [
+     501.40605800000003,
+     503.57226764,
+     "I couldn't answer. She told me that",
+     false
+    ],
+    [
+     503.57226764,
+     505.73847728,
+     "last night, a new patient was admitted",
+     false
+    ],
+    [
+     505.73847728000004,
+     507.59522840000005,
+     "to Bed 12. An old man.",
+     false
+    ],
+    [
+     507.5952284,
+     509.692521,
+     "He wouldn't speak to anyone.",
+     false
+    ],
+    [
+     509.742521,
+     512.376149,
+     "He just kept asking for someone named Daniel.",
+     false
+    ],
+    [
+     512.426149,
+     515.5654910000001,
+     "He said... someone still hasn't gone home.",
+     true
+    ]
+   ],
+   "sfx": [
+    [
+     "hangup",
+     514.826149
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "bed12_dark",
+   "start": 515.965491,
+   "dur": 9.705963999999998,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "Then the line went dead. I never called the hospital again.",
+     "file": "/home/claude/swt/vo/epL/8968b1691f1f.wav",
+     "s": 0.3,
+     "e": 3.452086
+    },
+    {
+     "spk": "N",
+     "text": "Sometimes, late at night, I check my phone... just to make sure it isn't ringing.",
+     "file": "/home/claude/swt/vo/epL/90e6cbd0c6fa.wav",
+     "s": 4.052086,
+     "e": 8.505963999999999
+    }
+   ],
+   "caps": [
+    [
+     516.265491,
+     517.6982573636363,
+     "Then the line went dead.",
+     false
+    ],
+    [
+     517.6982573636365,
+     519.9675770000001,
+     "I never called the hospital again.",
+     false
+    ],
+    [
+     520.0175770000001,
+     522.0960534000001,
+     "Sometimes, late at night, I check my",
+     false
+    ],
+    [
+     522.0960534000001,
+     525.0714550000001,
+     "phone... just to make sure it isn't ringing.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "beeps",
+     516.5654910000001
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "final",
+   "start": 525.671455,
+   "dur": 9.338230999999999,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "But I still wonder. If William Wilson died eight years ago... who was in Bed 12 all those nights?",
+     "file": "/home/claude/swt/vo/epL/aee7e5b27f1e.wav",
+     "s": 0.3,
+     "e": 5.712381
+    },
+    {
+     "spk": "N",
+     "text": "And why is he still looking for me?",
+     "file": "/home/claude/swt/vo/epL/bcc2f1b8fd9d.wav",
+     "s": 6.312380999999999,
+     "e": 7.738230999999999
+    }
+   ],
+   "caps": [
+    [
+     525.971455,
+     527.1109036315789,
+     "But I still wonder.",
+     false
+    ],
+    [
+     527.1109036315789,
+     529.1049387368421,
+     "If William Wilson died eight years ago...",
+     false
+    ],
+    [
+     529.1049387368421,
+     531.933836,
+     "who was in Bed 12 all those nights?",
+     false
+    ],
+    [
+     531.983836,
+     534.009686,
+     "And why is he still looking for me?",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "sting",
+     531.983836
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "ward_wide",
+   "start": 535.009686,
+   "dur": 9.118775,
+   "lines": [
+    {
+     "spk": "N",
+     "text": "So if you ever work a night shift in a hospital... and a light starts flickering at the end of the ward...",
+     "file": "/home/claude/swt/vo/epL/571aa602017a.wav",
+     "s": 0.3,
+     "e": 4.963673
+    },
+    {
+     "spk": "N",
+     "text": "don't go and check it alone.",
+     "file": "/home/claude/swt/vo/epL/4cfaa7641610.wav",
+     "s": 5.563673,
+     "e": 7.118774999999999
+    }
+   ],
+   "caps": [
+    [
+     535.3096859999999,
+     536.7935819545454,
+     "So if you ever work a night",
+     false
+    ],
+    [
+     536.7935819545454,
+     537.6415225,
+     "shift in a hospital...",
+     false
+    ],
+    [
+     537.6415225,
+     539.1254184545454,
+     "and a light starts flickering at the",
+     false
+    ],
+    [
+     539.1254184545454,
+     540.523359,
+     "end of the ward...",
+     false
+    ],
+    [
+     540.573359,
+     542.128461,
+     "don't go and check it alone.",
+     false
+    ]
+   ],
+   "sfx": [
+    [
+     "flicker",
+     535.509686
+    ],
+    [
+     "sting",
+     541.3733589999999
+    ]
+   ],
+   "card": null
+  },
+  {
+   "shot": "endcard",
+   "start": 544.128461,
+   "dur": 8.1,
+   "lines": [],
+   "caps": [],
+   "sfx": [
+    [
+     "boom",
+     544.128461
+    ]
+   ],
+   "card": "THE END|Someone was there.|Subscribe for the next story."
+  }
+ ]
+}

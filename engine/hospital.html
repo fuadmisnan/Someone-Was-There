@@ -5,13 +5,14 @@
 </head><body>
 <script type="module">
 import * as THREE from 'three';
-const W = 1080, H = 1920;
+const LAND = location.search.includes('land'); const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920; const OW = 1080, OH = 1920;
 const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
 R.setSize(W, H); R.setPixelRatio(1);
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
 R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25;
 document.body.appendChild(R.domElement);
-const out = document.createElement('canvas'); out.width = W; out.height = H; const o = out.getContext('2d');
+const out = document.createElement('canvas'); out.width = W; out.height = H; let o = out.getContext('2d'); const oMain = o;
+const ovc = document.createElement('canvas'); ovc.width = OW; ovc.height = OH; const ovx = ovc.getContext('2d');
 const scene = new THREE.Scene();
 const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 300);
 const camFill = new THREE.PointLight('#fff4e8', 3.0, 9, 1.4); camFill.position.set(0.3, 0.4, 0); cam.add(camFill); scene.add(cam);
@@ -325,10 +326,10 @@ const BGC = {ward: '#141822', corr: '#141822', ext: '#1b1630', maint: '#121216',
 
 // ---------- 2D overlay helpers
 function rr(x, y, w, h, r) { o.beginPath(); o.moveTo(x + r, y); o.arcTo(x + w, y, x + w, y + h, r); o.arcTo(x + w, y + h, x, y + h, r); o.arcTo(x, y + h, x, y, r); o.arcTo(x, y, x + w, y, r); o.closePath(); }
-function dim(a) { o.fillStyle = `rgba(5,6,12,${a})`; o.fillRect(0, 0, W, H); }
+function dim(a) { oMain.fillStyle = `rgba(5,6,12,${a})`; oMain.fillRect(0, 0, W, H); }
 function drawWatch(t, d, S) {
   dim(0.55);
-  const cx = W / 2, cy = 900, k = ease(t / 0.6);
+  const cx = OW / 2, cy = 900, k = ease(t / 0.6);
   o.save(); o.translate(cx, cy); o.scale(0.85 + 0.15 * k, 0.85 + 0.15 * k);
   o.fillStyle = '#2b2a30'; rr(-150, -430, 300, 860, 60); o.fill();
   o.fillStyle = '#3a3942'; rr(-230, -230, 460, 460, 90); o.fill();
@@ -341,7 +342,7 @@ function drawWatch(t, d, S) {
 }
 function drawPhoneDisplay(t) {
   dim(0.6); const k = ease(t / 0.5);
-  o.save(); o.translate(W / 2, 860); o.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k);
+  o.save(); o.translate(OW / 2, 860); o.scale(0.9 + 0.1 * k, 0.9 + 0.1 * k);
   o.fillStyle = '#d8d2c4'; rr(-380, -260, 760, 520, 40); o.fill();
   o.fillStyle = '#7f9a6a'; rr(-320, -200, 640, 260, 20); o.fill();
   o.fillStyle = '#1d2a16'; o.font = 'bold 54px "DejaVu Sans Mono", monospace'; o.textAlign = 'center';
@@ -352,7 +353,7 @@ function drawPhoneDisplay(t) {
 }
 function drawFile(t, d, S) {
   dim(0.62); const k = ease(t / 0.6);
-  o.save(); o.translate(W / 2, 900 + (1 - k) * 200); o.rotate(-0.04);
+  o.save(); o.translate(OW / 2, 900 + (1 - k) * 200); o.rotate(-0.04);
   o.fillStyle = '#9c6b3a'; rr(-420, -560, 840, 1120, 18); o.fill();
   o.fillStyle = '#b07a43'; rr(-420, -600, 300, 80, 14); o.fill();
   o.fillStyle = '#f2ead8'; rr(-370, -500, 740, 1000, 8); o.fill();
@@ -374,7 +375,7 @@ function drawPhoto(t, d, S) {
   const back = S.lines[1] && t > S.lines[1].s - 0.2; const k = ease(t / 0.6);
   const flip = S.lines[1] ? Math.min(1, Math.max(0, (t - S.lines[1].s + 0.2) / 0.5)) : 0;
   const sx = Math.abs(Math.cos(flip * Math.PI));
-  o.save(); o.translate(W / 2, 920); o.rotate(0.05); o.scale(sx * (0.9 + 0.1 * k), 0.9 + 0.1 * k);
+  o.save(); o.translate(OW / 2, 920); o.rotate(0.05); o.scale(sx * (0.9 + 0.1 * k), 0.9 + 0.1 * k);
   o.fillStyle = '#f3ecdc'; rr(-330, -400, 660, 780, 10); o.fill();
   if (flip < 0.5) {
     const g = o.createLinearGradient(0, -340, 0, 220); g.addColorStop(0, '#c9a77a'); g.addColorStop(1, '#8a6a48'); o.fillStyle = g; o.fillRect(-280, -350, 560, 560);
@@ -459,7 +460,7 @@ SH.bed_empty = (t, d, S) => { showSet('ward'); wardLights(1, true, t); monitors(
   camMove(P(0.8, 2.7, -17.8), P(1.8, 2.4, -19.0), P(4.0, 1.2, -21.3), P(4.1, 1.2, -21.3), ease(t / d), 40); };
 SH.counter2 = (t, d, S) => counterShot(t, d, S, 0.7, 0.9);
 SH.watch = (t, d, S) => { showSet('ward'); wardLights(0.6, true, t); monitors(t, false); pose(DANIEL, {vis: false}); pose(SARAH, {vis: false});
-  camMove(P(0, 1.8, -10), P(0, 1.8, -12), P(3, 1, -21), P(3, 1, -21), ease(t / d), 50); ACTIVE.draw2d = (tt, dd, SS) => drawWatch(tt, dd, SS); };
+  camMove(P(0, 1.8, -10), P(0, 1.8, -12), P(3, 1, -21), P(3, 1, -21), ease(t / d), 50); ACTIVE.ovl = true; ACTIVE.draw2d = (tt, dd, SS) => drawWatch(tt, dd, SS); };
 SH.endcard = (t, d, S) => { showSet('ward'); wardLights(0.4, true, t); monitors(t, false);
   [DANIEL, SARAH, PAT1, ROBERT].forEach(p => pose(p, {vis: false}));
   pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, sit: true, sitH: 1.0, vis: S.card && S.card.startsWith('TO BE') && S.card.endsWith('3')});
@@ -467,11 +468,12 @@ SH.endcard = (t, d, S) => { showSet('ward'); wardLights(0.4, true, t); monitors(
   ACTIVE.draw2d = (tt, dd, SS) => {
     dim(0.45); const parts = SS.card.split('|'); const a = ease(tt / 0.5);
     o.save(); o.globalAlpha = a; o.textAlign = 'center';
-    o.font = '800 96px Montserrat, Poppins'; o.fillStyle = '#ffffff'; o.shadowColor = 'rgba(150,130,255,0.7)'; o.shadowBlur = 40;
-    o.fillText(parts[0], W / 2, 860); o.shadowBlur = 0;
-    o.font = '700 70px Poppins'; o.fillStyle = '#ffd23f'; if (parts[1]) o.fillText(parts[1], W / 2, 980);
-    o.font = '600 56px Poppins'; o.fillStyle = '#ff6b6b'; if (parts[2]) o.fillText(parts[2], W / 2, 1080);
-    o.font = '500 40px Poppins'; o.fillStyle = 'rgba(230,225,255,0.8)'; o.fillText('SOMEONE WAS THERE', W / 2, 1300);
+    const u = LAND ? 0.9 : 1, cy = LAND ? H * 0.40 : 860;
+    o.font = `800 ${96 * u}px Montserrat, Poppins`; o.fillStyle = '#ffffff'; o.shadowColor = 'rgba(150,130,255,0.7)'; o.shadowBlur = 40;
+    o.fillText(parts[0], W / 2, cy); o.shadowBlur = 0;
+    o.font = `700 ${70 * u}px Poppins`; o.fillStyle = '#ffd23f'; if (parts[1]) o.fillText(parts[1], W / 2, cy + 120 * u);
+    o.font = `600 ${56 * u}px Poppins`; o.fillStyle = '#ff6b6b'; if (parts[2]) o.fillText(parts[2], W / 2, cy + 220 * u);
+    o.font = `500 ${40 * u}px Poppins`; o.fillStyle = 'rgba(230,225,255,0.8)'; o.fillText('SOMEONE WAS THERE', W / 2, LAND ? H * 0.86 : 1300);
     o.restore(); };
 };
 // --- EP2
@@ -484,14 +486,14 @@ SH.maint_phone = (t, d, S) => { showSet('maint'); MAINT.handset.visible = false;
   pose(DANIEL, {t, x: 0.5, z: -0.7 - stand * 0.3, ry: Math.PI, sit: stand < 0.5, phoneR: true, talk: talk(S, t, 'D'), worry: 0.4 + 0.6 * ease(t / d), blinks: [1.5]});
   camMove(P(1.3, 2.5, -2.6), P(1.2, 2.5, -2.5), P(0.5, 1.95 + stand * 0.5, -0.7), P(0.5, 2.0 + stand * 0.5, -0.7), ease(t / d), 46); };
 SH.phone_display = (t, d) => { showSet('maint'); pose(DANIEL, {vis: false}); MAINT.handset.visible = true;
-  camMove(P(1.2, 1.6, -1.0), P(1.2, 1.5, -1.2), P(1.2, 1.1, -1.6), P(1.2, 1.1, -1.6), 0, 40); ACTIVE.draw2d = (tt) => drawPhoneDisplay(tt); };
+  camMove(P(1.2, 1.6, -1.0), P(1.2, 1.5, -1.2), P(1.2, 1.1, -1.6), P(1.2, 1.1, -1.6), 0, 40); ACTIVE.ovl = true; ACTIVE.draw2d = (tt) => drawPhoneDisplay(tt); };
 SH.counter3 = (t, d, S) => { counterShot(t, d, S, 0.8, 0.6); if (S.lines[1] && t > S.lines[1].e) SARAH.g.rotation.y = Math.PI / 2 + ease((t - S.lines[1].e) / 0.6) * Math.PI / 2; };
 SH.records = (t, d) => { showSet('rec'); [WILL, PAT1, ROBERT].forEach(p => pose(p, {vis: false})); MAINT.handset.visible = true;
   const z = 5 - t * 0.9;
   pose(SARAH, {t, x: -2.6, z: z - 1.4, ry: Math.PI, walk: 1}); pose(DANIEL, {t, x: -2.2, z, ry: Math.PI, walk: 1});
   camMove(P(-1.6, 2.6, z - 6.0), P(-1.6, 2.6, z - 6.0), P(-2.4, 1.9, z), P(-2.4, 1.9, z), 0, 44); };
 SH.file = (t, d, S) => { showSet('rec'); pose(SARAH, {t, x: -2.4, z: 0.6, ry: -Math.PI / 2, floor: false}); pose(DANIEL, {vis: false});
-  camMove(P(-0.2, 2.4, 2.8), P(-0.2, 2.4, 2.8), P(-2.4, 1.2, 0.2), P(-2.4, 1.2, 0.2), 0, 44); ACTIVE.draw2d = (tt, dd, SS) => drawFile(tt, dd, SS); };
+  camMove(P(-0.2, 2.4, 2.8), P(-0.2, 2.4, 2.8), P(-2.4, 1.2, 0.2), P(-2.4, 1.2, 0.2), 0, 44); ACTIVE.ovl = true; ACTIVE.draw2d = (tt, dd, SS) => drawFile(tt, dd, SS); };
 SH.sarah_sit = (t, d, S) => { showSet('rec');
   pose(SARAH, {t, x: 3.4, z: 3.4, ry: Math.PI, sit: true, hp: 0.35, worry: 1, closed: S.lines[2] && t > S.lines[2].s, talk: false});
   pose(DANIEL, {t, x: 2.0, z: 4.6, ry: Math.PI * 0.75, talk: talk(S, t, 'D'), worry: 0.7});
@@ -544,7 +546,7 @@ SH.lights_back = (t, d) => { showSet('ward'); const on = t > 0.5 || Math.sin(t *
   pose(DANIEL, {t, x: 1.2, z: -18.0, ry: Math.PI * 0.8, worry: 1});
   camMove(P(0.4, 2.6, -14.8), P(1.4, 2.3, -16.8), P(4, 1.0, -21), P(4, 1.0, -21), ease(t / d), 40); };
 SH.photo = (t, d, S) => { showSet('ward'); wardLights(0.7, false, t); [WILL, SARAH, DANIEL].forEach(p => pose(p, {vis: false}));
-  camMove(P(3.2, 2.2, -19.5), P(3.2, 2.2, -19.5), P(4, 1.0, -21.6), P(4, 1.0, -21.6), 0, 40); ACTIVE.draw2d = (tt, dd, SS) => drawPhoto(tt, dd, SS); };
+  camMove(P(3.2, 2.2, -19.5), P(3.2, 2.2, -19.5), P(4, 1.0, -21.6), P(4, 1.0, -21.6), 0, 40); ACTIVE.ovl = true; ACTIVE.draw2d = (tt, dd, SS) => drawPhoto(tt, dd, SS); };
 SH.cctv_room = (t, d) => { showSet('cctvr'); noiseTex.update(); [WILL, SARAH, PAT1].forEach(p => pose(p, {vis: false}));
   pose(ROBERT, {t, x: -0.2, z: -1.0, ry: Math.PI, sit: true, armR: 0.8, armL: 0.8});
   pose(DANIEL, {t, x: 0.9, z: -0.3, ry: Math.PI * 1.05, worry: 0.7});
@@ -575,15 +577,53 @@ SH.final = (t, d, S) => { showSet('home'); HOME.phone.visible = true;
   pose(WILL, {t, x: 0.7, z: -2.7, ry: -0.15, vis: appear > 0.02}); glowW.position.set(0.6, 2.6, -2.0); glowW.intensity = 2.5 * appear;
   camMove(P(0.4, 2.4, 2.6), P(0.0, 2.3, 1.8), P(-0.3, 2.0, -1.6), P(-0.4, 2.05, -1.8), ease(t / d), 42); };
 
+// --- LONG VERSION extras
+SH.cold_open = (t, d, S) => { showSet('ward'); wardLights(1, false, t); monitors(t, false);
+  const z = 2.5 - Math.min(t, 9) * 0.75; const appear = S.lines[2] ? ease((t - S.lines[2].s + 0.6) / 0.6) : 0;
+  pose(DANIEL, {t, x: 0.4, z, ry: Math.PI, walk: t < 9 ? 1 : 0});
+  pose(WILL, {t, x: 0.0, z: z + 1.4, ry: Math.PI, vis: appear > 0.05});
+  const zoomK = S.lines[3] ? ease((t - S.lines[3].s + 0.4) / 1.0) : 0;
+  camMove(P(0, 3.6, 6.4), P(0, 3.6, 6.4), P(0, 0.6, -3), P(0.1, 0.8, z + 0.8), zoomK, lerp(62, 26, zoomK));
+  ACTIVE.post = (tt) => cctvFilter('CAM 01 · CORRIDOR', tt, zoomK > 0.2 ? 4 : 0); };
+function cardScene(t, d) { showSet('ward'); wardLights(0.35, true, t); monitors(t, false);
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: true, vis: false});
+  camMove(P(0, 2.4, 4), P(0, 2.2, 0), P(0, 1.6, -20), P(0, 1.6, -20), ease(t / d), 44); }
+SH.title = (t, d, S) => { cardScene(t, d);
+  ACTIVE.draw2d = (tt, dd, SS) => { dim(0.55); const p = SS.card.split('|'); const a = ease(tt / 0.8) * Math.min(1, (dd - tt) / 0.5);
+    const u = LAND ? 1 : 0.9; o.save(); o.globalAlpha = a; o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.font = `500 ${34 * u}px Poppins`; o.fillStyle = 'rgba(220,215,255,0.85)'; o.fillText('SOMEONE WAS THERE  PRESENTS', W / 2, H * 0.36);
+    o.font = `900 ${LAND ? 104 : 84}px Montserrat, Poppins`; o.fillStyle = '#ffffff'; o.shadowColor = 'rgba(160,140,255,0.6)'; o.shadowBlur = 40;
+    o.fillText(p[0], W / 2, H * 0.47); o.fillStyle = '#ffd23f'; o.fillText(p[1], W / 2, H * 0.47 + (LAND ? 120 : 100)); o.restore(); }; };
+SH.chapter = (t, d, S) => { cardScene(t, d);
+  ACTIVE.draw2d = (tt, dd, SS) => { dim(0.62); const p = SS.card.split('|'); const a = ease(tt / 0.5) * Math.min(1, (dd - tt) / 0.4);
+    o.save(); o.globalAlpha = a; o.textAlign = 'center'; o.textBaseline = 'middle';
+    o.font = '600 40px Poppins'; o.fillStyle = 'rgba(255,210,63,0.95)'; o.fillText(p[0], W / 2, H * 0.43);
+    o.fillStyle = 'rgba(255,210,63,0.9)'; o.fillRect(W / 2 - 60, H * 0.43 + 34, 120, 4);
+    o.font = `800 ${LAND ? 96 : 84}px Montserrat, Poppins`; o.fillStyle = '#ffffff'; o.fillText(p[1], W / 2, H * 0.43 + 110); o.restore(); }; };
+SH.ward_wide = (t, d) => { showSet('ward'); wardLights(1, true, t); monitors(t, false);
+  pose(PAT1, {t, x: -4, z: -6, ry: Math.PI / 2, lying: true, closed: true});
+  camMove(P(0, 3.0, 4.5), P(0, 2.6, -4), P(0, 1.6, -22), P(0.4, 1.4, -22), ease(t / d), 46); };
+SH.flash_sarah = (t, d) => { showSet('corr'); const z = 2 - t * 2.1;
+  pose(SARAH, {t: t * 1.3, x: 0.2, z, ry: Math.PI, walk: 1, worry: 0.6});
+  camMove(P(0.9, 2.6, z - 5.0), P(0.9, 2.6, z - 5.0), P(0, 2.1, z + 1), P(0, 2.1, z + 1), 0, 42);
+  ACTIVE.filter = 'sepia(0.85) contrast(1.05) brightness(0.92)'; };
+SH.flash_bed = (t, d, S) => { showSet('ward'); wardLights(0.55, false, t); const alive = !S.lines[2] || t < S.lines[2].s + 1.2; monitors(t, alive);
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: !alive || (t % 4) > 0.6, worry: 0.8}); glowW.intensity = 0;
+  camMove(P(0.6, 2.8, -15.5), P(2.0, 2.5, -18.4), P(4.2, 1.3, -21.2), P(4.4, 1.3, -21.2), ease(t / d), 40);
+  ACTIVE.filter = 'sepia(0.85) contrast(1.05) brightness(0.9)'; };
+SH.bed12_dark = (t, d) => { showSet('ward'); wardLights(0.3, true, t); monitors(t, true);
+  pose(WILL, {t, x: 4, z: -21, ry: -Math.PI / 2, lying: true, closed: true}); glowW.position.set(3.5, 1.9, -20.4); glowW.intensity = 2.5;
+  camMove(P(0, 2.4, -6), P(1.4, 2.2, -15.5), P(4, 1.3, -21), P(4.2, 1.3, -21), ease(t / d), 40); };
+
 // ---------- main render entry
 function drawCaption(text, quote, a, s) {
   if (a <= 0) return;
-  o.save(); o.globalAlpha = a; o.translate(W / 2, 1330); o.scale(s, s);
-  o.font = 'bold 62px Poppins'; o.textAlign = 'center'; o.lineJoin = 'round'; o.textBaseline = 'middle';
+  o.save(); o.globalAlpha = a; o.translate(W / 2, LAND ? H * 0.86 : 1330); o.scale(s, s);
+  o.font = LAND ? 'bold 54px Poppins' : 'bold 62px Poppins'; o.textAlign = 'center'; o.lineJoin = 'round'; o.textBaseline = 'middle';
   const words = (quote ? '"' + text + '"' : text).split(' '); const lines = []; let cur = '';
-  for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (o.measureText(tt).width > 920 && cur) { lines.push(cur); cur = w; } else cur = tt; }
+  for (const w of words) { const tt = cur ? cur + ' ' + w : w; if (o.measureText(tt).width > (LAND ? 1500 : 920) && cur) { lines.push(cur); cur = w; } else cur = tt; }
   lines.push(cur);
-  lines.forEach((ln, i) => { const y = (i - (lines.length - 1) / 2) * 76; o.lineWidth = 14; o.strokeStyle = '#0b0910'; o.strokeText(ln, 0, y); o.fillStyle = quote ? '#ffe28a' : '#ffffff'; o.fillText(ln, 0, y); });
+  lines.forEach((ln, i) => { const y = (i - (lines.length - 1) / 2) * (LAND ? 66 : 76); o.lineWidth = 14; o.strokeStyle = '#0b0910'; o.strokeText(ln, 0, y); o.fillStyle = quote ? '#ffe28a' : '#ffffff'; o.fillText(ln, 0, y); });
   o.restore();
 }
 let TL = null;
@@ -591,22 +631,34 @@ window.setTimeline = tl => { TL = tl; };
 window.renderAt = function (T, opts = {}) {
   let S = TL.shots.find(s => T >= s.start && T < s.start + s.dur) || TL.shots[TL.shots.length - 1];
   const t = T - S.start;
-  ACTIVE = {draw2d: null, post: null};
+  ACTIVE = {draw2d: null, post: null, ovl: false, filter: 'none'};
   PEOPLE.forEach(p => p.g.visible = false); glowW.intensity = 0; MAINT.handset.visible = true; HOME.phone.visible = true;
   (SH[S.shot] || SH.ext)(t, S.dur, S);
   scene.background = new THREE.Color(BGC[Object.keys(SETS).find(k => SETS[k].visible)] || '#000');
   R.render(scene, cam);
-  o.filter = 'none'; o.clearRect(0, 0, W, H); o.drawImage(R.domElement, 0, 0);
+  o.clearRect(0, 0, W, H); o.filter = ACTIVE.filter; o.drawImage(R.domElement, 0, 0); o.filter = 'none';
   if (ACTIVE.post) ACTIVE.post(t);
-  if (ACTIVE.draw2d) ACTIVE.draw2d(t, S.dur, S);
+  if (ACTIVE.draw2d) {
+    if (LAND && ACTIVE.ovl) { ovx.clearRect(0, 0, OW, OH); o = ovx; ACTIVE.draw2d(t, S.dur, S); o = oMain; const sc = H / OH * 1.6; oMain.drawImage(ovc, (W - OW * sc) / 2, (H - OH * sc) / 2, OW * sc, OH * sc); }
+    else ACTIVE.draw2d(t, S.dur, S);
+  }
   const g = o.createRadialGradient(W / 2, H / 2, 420, W / 2, H / 2, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(6,4,14,0.6)'); o.fillStyle = g; o.fillRect(0, 0, W, H);
   if (!opts.noCaps) for (const sh_ of TL.shots) for (const [cs, ce, txt, q] of sh_.caps) if (T >= cs && T <= ce) drawCaption(txt, q, Math.min(1, (T - cs) / 0.12, (ce - T) / 0.12), 0.88 + 0.12 * Math.min(1, (T - cs) / 0.18));
   // shot-boundary dip
   const ds = Math.min(t, S.dur - t); if (ds < 0.12 && S !== TL.shots[0]) { o.fillStyle = `rgba(0,0,0,${(1 - ds / 0.12) * 0.7})`; o.fillRect(0, 0, W, H); }
   if (T < 0.4) { o.fillStyle = `rgba(0,0,0,${1 - T / 0.4})`; o.fillRect(0, 0, W, H); }
-  if (opts.thumb) opts_thumb(opts.thumb);
+  if (opts.thumb) (LAND ? thumbLand : opts_thumb)(opts.thumb);
   return out.toDataURL('image/jpeg', 0.9);
 };
+function thumbLand(th) {
+  const g = o.createLinearGradient(0, 0, W, 0); g.addColorStop(0, 'rgba(0,0,0,0.85)'); g.addColorStop(0.55, 'rgba(0,0,0,0.25)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  o.fillStyle = g; o.fillRect(0, 0, W, H);
+  o.textAlign = 'left'; o.textBaseline = 'middle'; o.lineJoin = 'round';
+  o.font = '800 46px Montserrat, Poppins'; o.fillStyle = 'rgba(235,230,255,0.9)'; o.fillText('SOMEONE WAS THERE', 90, 110);
+  const lines = th.title.split('|'); o.font = '900 132px Montserrat, Poppins';
+  lines.forEach((l, i) => { const y = 380 + i * 150; o.lineWidth = 22; o.strokeStyle = '#0a0810'; o.strokeText(l, 90, y); o.fillStyle = i === lines.length - 1 ? th.color : '#ffffff'; o.fillText(l, 90, y); });
+  o.fillStyle = th.color; rr(90, 860, 470, 100, 50); o.fill(); o.fillStyle = '#0a0810'; o.font = '800 52px Montserrat, Poppins'; o.textAlign = 'center'; o.fillText(th.part, 325, 912);
+}
 function opts_thumb(th) {
   // dark grade + big hook text + part label
   const g = o.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,0.55)'); g.addColorStop(0.35, 'rgba(0,0,0,0)'); g.addColorStop(0.7, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.7)');
