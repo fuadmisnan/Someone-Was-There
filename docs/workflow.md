@@ -27,3 +27,6 @@
 
 ## Video penuh: YouTube sahaja (mulai 19 Dis 2026)
 Video panjang/penuh hanya dipost di YouTube. Jangan jadualkan video penuh di Facebook. Facebook hanya untuk Shorts/Reels.
+
+## Hantar semua video selepas render (mulai 19 Dis 2026)
+Setiap kali render siap, hantar SEMUA video akhir kepada pengguna dalam chat: setiap Shorts dan video penuh.
