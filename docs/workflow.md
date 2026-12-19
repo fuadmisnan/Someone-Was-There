@@ -23,3 +23,7 @@
 - Must show: story title, episode/part, and a subtitle (hook line).
 - Background must be bright and colourful (not dark): generate the background in Nazarte
   (nano-banana-3, 0.5 credit) in vivid colours, composite the 3D character render on top, then add text.
+
+
+## Video penuh: YouTube sahaja (mulai 19 Dis 2026)
+Video panjang/penuh hanya dipost di YouTube. Jangan jadualkan video penuh di Facebook. Facebook hanya untuk Shorts/Reels.
