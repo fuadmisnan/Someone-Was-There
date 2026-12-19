@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+const LAND = location.search.includes('land'); const W = LAND ? 1920 : 1080, H = LAND ? 1080 : 1920; const OW = 1080, OH = 1920;
+const R = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+R.setSize(W, H); R.setPixelRatio(1);
+R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.25;
+document.body.appendChild(R.domElement);
+const out = document.createElement('canvas'); out.width = W; out.height = H; let o = out.getContext('2d'); const oMain = o;
+const ovc = document.createElement('canvas'); ovc.width = OW; ovc.height = OH; const ovx = ovc.getContext('2d');
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 300);
+const camFill = new THREE.PointLight('#fff4e8', 3.0, 9, 1.4); camFill.position.set(0.3, 0.4, 0); cam.add(camFill); scene.add(cam);
+
+// ---------- primitives
+const M = (c, x = {}) => new THREE.MeshLambertMaterial({color: c, ...x});
+const B = c => new THREE.MeshBasicMaterial({color: c});
+const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
+const sph = (r, m, a = 28, b = 20) => new THREE.Mesh(new THREE.SphereGeometry(r, a, b), m);
+const cyl = (a, b, h, m, s = 16) => new THREE.Mesh(new THREE.CylinderGeometry(a, b, h, s), m);
+const cap = (r, l, m) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 14), m);
+const at = (o, x, y, z) => { o.position.set(x, y, z); return o; };
+function sh(o, cast = true) { o.traverse(c => { if (c.isMesh) { c.castShadow = cast; c.receiveShadow = true; } }); return o; }
+function textTex(lines, w, h, bg, fg, font, align = 'center') {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, w, h); x.fillStyle = fg; x.font = font; x.textAlign = align; x.textBaseline = 'middle';
+  const L = lines.split('|'); L.forEach((l, i) => x.fillText(l, align === 'center' ? w / 2 : 20, h * (i + 1) / (L.length + 1)));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const ease = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+function camMove(p0, p1, l0, l1, k, fov = 40) {
+  cam.position.copy(p0.clone().lerp(p1, k)); cam.lookAt(l0.clone().lerp(l1, k)); cam.fov = fov; cam.updateProjectionMatrix();
+}
+
