@@ -21,6 +21,12 @@ SET = {'ext_police': 'ext', 'study_body': 'room', 'study_detail': 'room', 'lineu
        'kitchen_margaret': 'maint', 'endcard': 'dark', 'study_photo': 'room', 'lab_call': 'cctv', 'richard_confess': 'room', 'cctv_rear': 'ext',
        'margaret_screen': 'maint', 'railway': 'ext', 'hotel_thomas': 'home', 'fifth_hint': 'dark', 'apartment_daniel': 'home', 'kitchen_tea': 'maint',
        'evidence_audio': 'cctv', 'emily_confess': 'cctv', 'hotel_empty': 'home', 'cctv_hall': 'cctv', 'fifth': 'dark', 'title': 'dark', 'chapter': 'dark'}
+def LSET(sid):
+    if sid.startswith('Lchap') or sid in ('Ltitle', 'L_cold_hall', 'L_fifth_hint2', 'L_fifth2'): return 'dark'
+    for key, kind in [('ext', 'ext'), ('call', 'ext'), ('arrive', 'ext'), ('epilogue', 'ext'), ('cctv', 'cctv'), ('lab', 'cctv'), ('board', 'cctv'), ('audio', 'cctv'),
+                      ('emily_board', 'cctv'), ('kitchen', 'maint'), ('tea', 'maint'), ('margaret', 'maint'), ('rail', 'ext'), ('hotel', 'home'), ('daniel', 'home'), ('living', 'fire'), ('emily2', 'fire'), ('fire', 'fire')]:
+        if key in sid: return kind
+    return 'room'
 def bed(kind, n):
     t = np.arange(n) / SR
     if kind == 'ext':
@@ -39,7 +45,7 @@ def bed(kind, n):
     return lp(noise(n), 200) * 0.2  # dark
 amb = np.zeros(N)
 for s in TL['shots']:
-    n = int(s['dur'] * SR); kind = SET.get(s['shot'], 'ward')
+    n = int(s['dur'] * SR); kind = SET.get(s['shot']) or LSET(s['shot'])
     seg = bed(kind, n); fade = np.minimum(1, np.minimum(np.arange(n), n - np.arange(n)) / (0.15 * SR)); place(amb, s['start'], seg * fade)
     if False:
         for k in np.arange(0.5, s['dur'], 2.7):  # distant monitor

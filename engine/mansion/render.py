@@ -12,7 +12,7 @@ try:
         pg = b.new_page(viewport={'width': 1920, 'height': 1080} if LAND else {'width': 1080, 'height': 1920})
         pg.on('console', lambda m: print('console:', m.text) if m.type == 'error' else None)
         pg.on('pageerror', lambda e: print('PAGEERROR', e))
-        pg.goto(f'http://127.0.0.1:{port}/mansion.html' + ('?land=1' if LAND else '')); pg.wait_for_function('window.READY === true', timeout=60000)
+        pg.goto(f'http://127.0.0.1:{port}/' + ('mansion_long.html?land=1' if LAND else 'mansion.html')); pg.wait_for_function('window.READY === true', timeout=60000)
         pg.evaluate("document.fonts.load('800 64px Montserrat')"); pg.evaluate("document.fonts.load('bold 62px Poppins')")
         pg.evaluate('tl => window.setTimeline(tl)', tl)
         if mode == 'stills':
