@@ -6,8 +6,13 @@ SR = 44100; DUR = TL['dur']; N = int(SR * DUR) + SR
 rng = np.random.default_rng(11)
 t_all = np.arange(N) / SR
 
-def lp(x, k):  # moving-average lowpass (k samples)
-    return np.convolve(x, np.ones(k) / k, 'same')
+from scipy.signal import butter, sosfiltfilt
+_SOS = {}
+def lp(x, k):  # clean Butterworth lowpass at the moving-average's -3 dB point (no sidelobe hiss)
+    fc = min(0.443 * SR / k, 0.45 * SR)
+    if k not in _SOS: _SOS[k] = butter(4, fc, 'low', fs=SR, output='sos')
+    return sosfiltfilt(_SOS[k], x) * (1.0 if k > 2 else 1.0)
+def lpf(x, fc, order=4): return sosfiltfilt(butter(order, fc, 'low', fs=SR, output='sos'), x)
 def noise(n): return rng.standard_normal(n)
 def env_ad(n, a, d):
     t = np.arange(n) / SR; return np.minimum(t / max(a, 1e-4), 1) * np.exp(-t / d)
@@ -41,7 +46,7 @@ def bed(kind, n):
     if kind == 'cctv':
         return lp(noise(n), 12) * 0.35 + 0.03 * np.sin(2 * np.pi * 180 * t)
     if kind == 'home':
-        r = noise(n); r = r - lp(r, 6); return r * 0.22 + lp(noise(n), 200) * 0.6
+        return 0.03 * np.sin(2 * np.pi * 55 * t) + lp(noise(n), 120) * 0.7
     return lp(noise(n), 200) * 0.2  # dark
 amb = np.zeros(N)
 for s in TL['shots']:
@@ -59,7 +64,7 @@ def beep_run(n_beeps=7, gap=0.85):
     return out * 0.35
 def flicker(d=2.5):
     n = int(d * SR); t = np.arange(n) / SR
-    buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.05 + noise(n) * 0.02
+    buzz = np.sign(np.sin(2 * np.pi * 120 * t)) * 0.05
     gate = (np.sin(t * 37) > 0.55) | (np.sin(t * 11.3) > 0.9)
     clicks = np.zeros(n); idx = np.where(np.diff(gate.astype(int)) != 0)[0]
     for i in idx: clicks[i:i + 200] += noise(min(200, n - i)) * 0.3 * np.exp(-np.arange(min(200, n - i)) / 40)
@@ -111,7 +116,7 @@ def powerup():
     c = np.zeros(n); c[:400] = noise(400) * 0.5
     return c + np.sin(2 * np.pi * 120 * t) * np.minimum(t / 0.8, 1) * 0.06
 def static():
-    n = int(0.9 * SR); t = np.arange(n) / SR; return noise(n) * np.exp(-t / 0.25) * 0.25
+    n = int(0.9 * SR); t = np.arange(n) / SR; return lpf(noise(n), 1800) * np.exp(-t / 0.25) * 0.18
 def lock():
     out = np.zeros(int(0.6 * SR))
     for j, g in ((0, 1.0), (0.12, 0.7)):
@@ -147,7 +152,8 @@ for s in TL['shots']:
         with wave.open(l['file']) as w: x = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float64) / 32768
         place(vo, s['start'] + l['s'], x / (np.abs(x).max() + 1e-9) * 0.9)
 env = lp(np.abs(vo), 4410); env = np.clip(env / 0.05, 0, 1); env = lp(env, 8820)
-mix = (amb * 0.55 + score * 0.9) * (1 - 0.55 * env) + sfx * (1 - 0.25 * env) * 0.9 + vo * 1.0
+bg = lpf((amb * 0.55 + score * 0.9) * (1 - 0.55 * env) + sfx * (1 - 0.25 * env) * 0.9, 5000)
+mix = bg + vo * 1.0
 mix = mix[:int(DUR * SR)]
 fl = int(0.6 * SR); mix[-fl:] *= np.linspace(1, 0, fl)
 mix /= np.abs(mix).max() * 1.06; mix = np.tanh(mix * 1.2) / np.tanh(1.2)

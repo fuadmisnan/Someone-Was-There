@@ -30,3 +30,6 @@ Video panjang/penuh hanya dipost di YouTube. Jangan jadualkan video penuh di Fac
 
 ## Hantar semua video selepas render (mulai 19 Dis 2026)
 Setiap kali render siap, hantar SEMUA video akhir kepada pengguna dalam chat: setiap Shorts dan video penuh.
+
+## Audio bersih tanpa hiss (mulai 19 Dis 2026)
+Jangan guna moving-average sebagai lowpass untuk noise (bocor frekuensi tinggi = hiss). Guna Butterworth (scipy sosfiltfilt). Semua bunyi bukan suara (ambience, skor, SFX) dilowpass 5 kHz; hanya suara yang bawa frekuensi tinggi. Ukur hiss 4–16 kHz di celah senyap sebelum hantar: sasaran bawah -60 dBFS.
