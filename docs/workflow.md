@@ -33,3 +33,8 @@ Setiap kali render siap, hantar SEMUA video akhir kepada pengguna dalam chat: se
 
 ## Audio bersih tanpa hiss (mulai 19 Dis 2026)
 Jangan guna moving-average sebagai lowpass untuk noise (bocor frekuensi tinggi = hiss). Guna Butterworth (scipy sosfiltfilt). Semua bunyi bukan suara (ambience, skor, SFX) dilowpass 5 kHz; hanya suara yang bawa frekuensi tinggi. Ukur hiss 4–16 kHz di celah senyap sebelum hantar: sasaran bawah -60 dBFS.
+
+## Label siri pada setiap Shorts (mulai 19 Dis 2026)
+Setiap Shorts mesti ada label di atas: nama cerita + "EPISODE n/N" (contoh EPISODE 1/3). Selepas mux audio, jalankan:
+python3 tools/series_header.py IN.mp4 OUT.mp4 "STORY TITLE" n N '#accent'
+Label pada y≈112–190 px supaya tak bertindih dengan label nama watak (y≈300).
