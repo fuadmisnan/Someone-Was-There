@@ -118,10 +118,10 @@ SH.L_react = (t, d, S) => { showSet('study'); STU.mon.visible = true; STU.scr.vi
   else { const i = Math.min(3, Math.floor(f * 4)); const [p, x, z] = G[i]; const ry = face(x, z, 1.6, -0.6); cam.position.set(x + Math.sin(ry) * 3.2, 2.45, z + Math.cos(ry) * 3.2); cam.lookAt(x, 2.1, z); cam.fov = 40; cam.updateProjectionMatrix(); } };
 SH.L_rules = (t, d, S) => { showSet('study'); STU.mon.visible = true; STU.scr.visible = true;
   pose(VICTOR, {t, x: 1.6, z: -0.6, ry: Math.PI / 2 + 0.3, lying: true, floorLie: true, closed: true});
-  const e = {P: ETHAN, x: -0.6, z: 1.2, ry: face(-0.6, 1.2, -2.2, 2.8)}; pose(ETHAN, {t, x: e.x, z: e.z, ry: e.ry, talk: talk(S, t, 'C'), worry: 0.5, bob: true, armR: talk(S, t, 'C') ? 0.8 : 0});
+  const e = {P: ETHAN, x: -0.6, z: 1.2, ry: talk(S, t, 'C') ? face(-0.6, 1.2, 0.9, 3.4) : face(-0.6, 1.2, -2.2, 2.8)}; pose(ETHAN, {t, x: e.x, z: e.z, ry: e.ry, talk: talk(S, t, 'C'), worry: 0.5, bob: true, armR: talk(S, t, 'C') ? 0.8 : 0});
   [[OLIVIA, -2.4, 1.9], [DANIEL, -2.0, 3.0], [LAURA, -1.0, 3.0], [MICHAEL, -2.9, 3.2], [SARAH, -1.6, 2.4]].forEach(([p, x, z], i) => pose(p, {t, x, z, ry: face(x, z, -0.6, 1.2), worry: 0.8, bob: true, blinks: [1 + i, 3 + i]}));
   const l1 = S.lines[1], l2 = S.lines[2];
-  if (talk(S, t, 'C')) closeOn(e, t, 1, 3.0, 40);
+  if (talk(S, t, 'C')) { cam.position.set(0.5, 2.5, 3.7); cam.lookAt(-0.6, 2.15, 1.2); cam.fov = 40; cam.updateProjectionMatrix(); }
   else if (l2 && t > l2.s - 0.2) camMove(P(1.6, 2.6, -1.2), P(1.2, 2.5, -1.4), P(-1.6, 2.1, 2.6), P(-1.6, 2.1, 2.6), ease((t - l2.s) / 3), 44);
   else camMove(P(0.6, 2.2, -1.0), P(0.9, 2.2, -1.6), P(2.4, 2.0, -4.3), P(2.4, 2.0, -4.3), ease((t - (l1 ? l1.s : 0)) / 3), 40); };
 // 6
