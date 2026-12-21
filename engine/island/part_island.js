@@ -73,7 +73,7 @@ let BG_SKY = '#8fd3ff'; let BG_OVR = null;
 const FOR = newSet('forest');
 { const g = FOR; floor(g, 90, 90, new THREE.MeshLambertMaterial({map: grassTex}));
   const path = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 60), M('#b8925a')); path.rotation.x = -Math.PI / 2; path.position.set(0, 0.02, 0); g.add(path);
-  for (let i = 0; i < 46; i++) { const side = i % 2 ? 1 : -1, z = -28 + Math.floor(i / 2) * 2.6, x = side * (3.2 + ((i * 7) % 5) * 1.4); if (Math.abs(x - 3.4) < 1.2 && Math.abs(z + 2) < 1.5) continue; if (Math.abs(x + 8) < 5.5 && z > -17 && z < 0) continue; if (Math.abs(x - 8) < 4 && Math.abs(z - 10) < 4) continue; tree(g, x, z, 1.1 + (i % 3) * 0.25, ['#2fa84f', '#3cbf5a', '#249a44'][i % 3]); }
+  for (let i = 0; i < 46; i++) { const side = i % 2 ? 1 : -1, z = -28 + Math.floor(i / 2) * 2.6, x = side * (3.2 + ((i * 7) % 5) * 1.4); if (Math.abs(x - 3.4) < 1.2 && Math.abs(z + 2) < 1.5) continue; if (Math.abs(x + 8) < 5.5 && z > -17 && z < 0) continue; if (Math.abs(x - 8) < 5 && z > 0 && z < 15) continue; tree(g, x, z, 1.1 + (i % 3) * 0.25, ['#2fa84f', '#3cbf5a', '#249a44'][i % 3]); }
   // carved tree
   g.add(sh(at(cyl(0.55, 0.7, 6, M('#7a4a2a'), 9), 3.4, 3, -2))); const cv = ico(2.6, '#2a9a48'); cv.position.set(3.4, 7, -2); g.add(sh(cv));
   const carve = textTex("DON'T TRUST|THE MAN WHO|BROUGHT YOU|HERE||14.10.2006", 256, 320, '#c8925a', '#4a2410', 'bold 30px serif');

@@ -50,7 +50,7 @@ SH.L_cabin = (t, d, S) => { const l1 = S.lines[1];
 SH.L_jphoto = (t, d, S) => { showSet('cabin'); const j = {P: JAMES, x: 2.0, z: 1.2, ry: face(2.0, 1.2, -1.0, -0.6)}, s = {P: SARAH, x: -1.0, z: -0.6, ry: face(-1.0, -0.6, 2.0, 1.2)};
   actor(j, t, S, {worry: 1, armR: t < 7 ? 0.8 : 0}); actor(s, t, S, {worry: 0.6}); pose(DANIEL, {t, x: -2.4, z: 1.8, ry: Math.PI * 0.75, worry: 0.6});
   if (inL(S, t, 2)) camMove(P(0.6, 2.2, 2.4), P(0.9, 2.1, 2.2), P(2.0, 1.6, 1.0), P(2.0, 1.4, 1.0), ease((t - S.lines[2].s) / 4), 34);
-  else conv3(S, t, d, j, s, [P(0, 2.6, 2.6), P(0, 2.6, 2.6), P(0.5, 1.8, 0.3), P(0.5, 1.8, 0.3), 46], 0.6, -0.6); };
+  else conv3(S, t, d, j, s, [P(0, 2.6, 2.6), P(0, 2.6, 2.6), P(0.5, 1.8, 0.3), P(0.5, 1.8, 0.3), 46], 1.2, -1.2); };
 SH.L_rope = (t, d, S) => { showSet('beach'); beachMood(t < 6 ? 'sunset' : 'storm'); BG_OVR = BG_SKY; BCH.prints.visible = false;
   pose(JAMES, {t, x: 1.6, z: -7.6, ry: Math.PI, worry: 1, armR: t > 6 ? 1 : 0}); pose(DANIEL, {t, x: 3.4, z: -5.8, ry: Math.PI + 0.3, worry: 0.8}); pose(SARAH, {t, x: -0.4, z: -5.6, ry: Math.PI - 0.2, worry: 0.8}); pose(MARCUS, {t, x: 0.8, z: -4.6, ry: Math.PI}); pose(EMILY, {t, x: -1.6, z: -4.8, ry: Math.PI});
   if (t < 6) camMove(P(3.2, 0.6, -6.6), P(2.8, 0.5, -7.0), P(2.2, 0.4, -8.6), P(2.0, 0.3, -9.2), ease(t / 6), 40); else camMove(P(-6, 4, -2), P(-5, 4.4, -1), P(1, 1, -8), P(1, 1, -8), ease((t - 6) / 5), 44);
@@ -72,11 +72,11 @@ SH.L_station = (t, d, S) => { showSet('station'); const p = STA_P();
     if (t > 4.5) { showSet('station'); for (const q in p) pose(p[q].P, {t, x: p[q].x, z: p[q].z, ry: p[q].ry}); camMove(P(-4.4, 3.0, 3.6), P(-3.0, 2.9, 3.7), P(1, 1.2, -3), P(0.4, 1.2, -3), ease((t - 4.5) / 5), 50); }
     else camMove(P(0.5, 1.7, -6), P(0.5, 1.8, -9), P(0, 2, -20), P(0, 2, -22), ease(t / 4.5), 46); return; }
   for (const q in p) actor(p[q], t, S, {worry: q === 's' ? 0.8 : 0.4});
-  if (t < S.lines[3].s - 0.2) closeOn(p.s, t, 0.7, 3.8, 40);
+  if (t < S.lines[3].s - 0.2) camMove(P(-0.9, 2.5, 0.4), P(-0.8, 2.5, 0.2), P(0.2, 2.1, -2.2), P(0.2, 2.1, -2.2), ease((t - S.lines[1].s) / 4), 40);
   else if (inL(S, t, 3)) { closeOn(p.d, t, -0.7, 3.8, 40); const f = S.lines[3].s; ACTIVE.ovl = true; ACTIVE.draw2d = (tt) => fileDoc(tt - f, f + 1.2); }
-  else closeOn(p.m, t, 0.7, 3.8, 40); };
+  else closeOn(p.m, t, 1.2, 3.8, 40); };
 SH.L_knocks = (t, d, S) => { const l2 = S.lines[2];
-  if (t < l2.s - 0.2) { showSet('station'); const p = STA_P(); for (const q in p) actor(p[q], t, S, {worry: 0.7}); camMove(P(0.2, 0.6, 3.6), P(0.2, 0.5, 3.2), P(0, 0.1, -1), P(0, 0.1, -1), ease(t / l2.s), 46); return; }
+  if (t < l2.s - 0.2) { showSet('station'); const p = STA_P(); for (const q in p) actor(p[q], t, S, {worry: 0.7}); camMove(P(2.8, 3.0, 3.0), P(2.4, 3.0, 2.6), P(0, 0.6, -0.4), P(0, 0.8, -0.4), ease(t / l2.s), 50); return; }
   showSet('basement'); const k = Math.min(1, (t - l2.s) / 5); pose(JAMES, {t: t * 1.1, x: -0.4, z: lerp(4.4, 0.8, k), ry: Math.PI, walk: k < 1 ? 1 : 0, armR: 0.8}); pose(DANIEL, {t: t * 1.1 + 0.4, x: 0.6, z: lerp(4.9, 1.4, k), ry: Math.PI, walk: k < 1 ? 1 : 0});
   if (t < l2.s + 5.5) camMove(P(2.4, 1.2, 0.8), P(2.2, 1.4, 1.2), P(0, 1.8, 4), P(0, 1.8, 1.2), ease((t - l2.s) / 5.5), 46);
   else camMove(P(0.3, 1.75, -0.2), P(0.2, 1.75, -1.6), P(0, 1.6, -4.9), P(0, 1.45, -4.9), ease((t - l2.s - 5.5) / 4), 40); };
@@ -91,7 +91,7 @@ SH.L_monitor = (t, d, S) => { const l3 = S.lines[3];
   LBL_(t, [[S.lines[2].s, 'NOBODY THERE'], [S.lines[4].s, 'MICHAEL']]); };
 SH.L_emily = (t, d, S) => { const l2 = S.lines[2];
   if (t < S.lines[1].s - 0.2) { showSet('forest'); [[SARAH, 0.4, 4], [MARCUS, -0.6, 6], [DANIEL, 1.2, 8]].forEach(([P_, x, z], i) => pose(P_, {t: t * 1.1 + i, x, z: z - t * 0.6, ry: Math.PI + Math.sin(t + i) * 0.6, walk: 0.8, worry: 0.9})); camMove(P(-2, 3, -6), P(-2, 3, -4), P(0, 1.4, 4), P(0, 1.4, 4), ease(t / 5), 46); LBL_(t, [[0.4, 'EMILY: MISSING']]); return; }
-  if (t < l2.s - 0.2) { showSet('forest'); pose(MARCUS, {t, x: 4.6, z: 3.6, ry: face(4.6, 3.6, 4.2, 2.6), hp: 0.6, armR: 0.9}); pose(DANIEL, {t, x: 3.6, z: 4.4, ry: face(3.6, 4.4, 4.2, 2.6), worry: 0.8}); camMove(P(5.6, 1.6, 0.6), P(5.2, 1.5, 1.0), P(4.4, 0.4, 3.2), P(4.4, 0.6, 3.4), ease((t - S.lines[1].s) / 3), 44); return; }
+  if (t < l2.s - 0.2) { showSet('forest'); pose(MARCUS, {t, x: 4.6, z: 3.6, ry: face(4.6, 3.6, 4.2, 2.6), hp: 0.6, armR: 0.9}); pose(DANIEL, {t, x: 3.6, z: 4.4, ry: face(3.6, 4.4, 4.2, 2.6), worry: 0.8}); camMove(P(7.0, 2.6, 1.0), P(6.6, 2.4, 1.4), P(4.4, 0.8, 3.6), P(4.4, 0.8, 3.6), ease((t - S.lines[1].s) / 3), 44); return; }
   if (t < S.lines[4].s - 0.2) { showSet('forest'); const k = Math.min(1, (t - l2.s) / 6); pose(EMILY, {t: t * 1.1, x: lerp(6.2, 7.6, k), z: lerp(4.5, 8.0, k), ry: t > S.lines[3].s ? Math.PI : face(6.2, 4.5, 7.6, 8.0), walk: k < 1 ? 0.8 : 0, worry: t > S.lines[3].s ? 1 : 0});
     const sh = Math.sin(t * 7) * 0.05; camMove(P(5.4 + sh, 1.6, 2.2), P(5.8, 1.55 + sh, 3.0), P(7.4, 1.2, 9), P(7.6, 1.4, 8.6), ease((t - l2.s) / 7), 50); ACTIVE.draw2d = (tt) => camFrame(tt, 'CAM_EMILY.MP4'); if (t > S.lines[3].e + 0.15) ACTIVE.filter = 'brightness(0)'; return; }
   showSet('forest'); const m = {P: MARCUS, x: 4.4, z: 3.8, ry: face(4.4, 3.8, 3.0, 5.6)}; actor(m, t, S, {worry: 1}); pose(JAMES, {t, x: 3.0, z: 5.6, ry: face(3.0, 5.6, 4.4, 3.8), worry: 1}); closeOn(m, t, 0.7, 3.8, 40); };
@@ -135,12 +135,12 @@ SH.L_rescue = (t, d, S) => { if (t < S.lines[1].s - 0.2) { seaScene(t, {island: 
     [[DANIEL, 0.4, 0.3], [SARAH, -0.4, 0.4], [MARCUS, 0.3, -0.5], [EMILY, -0.4, -0.4]].forEach(([P_, x, z], i) => pose(P_, {t, x, y: r + 0.2, z, ry: i * 1.6, sit: true, sitH: 0.05, worry: 0.6}));
     camMove(P(-10, 3, 10), P(-6, 2.4, 6), P(0, 0.5, 0), P(-20, 6, -40), ease(t / S.lines[1].s), 44); LBL_(t, [[2, '3 DAYS LATER'], [fr(S, 0, 0.6), '4 SURVIVORS']]); return; }
   showSet('office'); const iv = {P: INVEST, x: 0, z: -1.6, ry: 0, sit: true, sitH: 0.55}, dn = {P: DANIEL, x: 0, z: 0.5, ry: Math.PI, sit: true, sitH: 0.55};
-  actor(iv, t, S); actor(dn, t, S, {worry: 0.8}); closeOn(iv, t, 0.6, 4.2, 40); LBL_(t, [[S.lines[1].s, 'NO ISLAND AT THOSE COORDINATES'], [S.lines[2].s, 'JAMES MILLER: NEVER EXISTED']]); };
+  actor(iv, t, S); actor(dn, t, S, {worry: 0.8}); closeOn(iv, t, 1.3, 4.2, 40); LBL_(t, [[S.lines[1].s, 'NO ISLAND AT THOSE COORDINATES'], [S.lines[2].s, 'JAMES MILLER: NEVER EXISTED']]); };
 function newPhoto() { o.fillStyle = '#f3dca0'; o.fillRect(-330, -370, 660, 580); o.fillStyle = '#8fd3ff'; o.fillRect(-330, -370, 660, 260); o.fillStyle = '#2fa84f'; o.fillRect(-330, -150, 660, 70);
   [['#e8742c', '#4a2e1c'], ['#1f3a5f', '#9a9a9a'], ['#2f8fe0', '#8a3a1c'], ['#d63a3a', '#141010'], ['#f28ab0', '#f0cf6a']].forEach(([b, h], i) => figure2d(-250 + i * 125, 20, 0.82, b, h, '#efc49c', i >= 2 && i !== 3));
   o.save(); o.globalAlpha = 0.65; figure2d(230, -130, 0.45, '#cdb98a', '#3a2a1c', '#efc49c'); o.restore(); }
 SH.L_photo = (t, d, S) => { showSet('office'); const iv = {P: INVEST, x: 0, z: -1.6, ry: 0, sit: true, sitH: 0.55}, dn = {P: DANIEL, x: 0, z: 0.5, ry: Math.PI, sit: true, sitH: 0.55};
-  actor(iv, t, S); actor(dn, t, S, {worry: 1}); closeOn(dn, t, -0.6, 4.2, 40);
+  actor(iv, t, S); actor(dn, t, S, {worry: 1}); closeOn(dn, t, -1.3, 4.2, 40);
   const f = 0.6, z = S.lines[2].s; ACTIVE.ovl = true; ACTIVE.draw2d = (tt, dd) => { photo2d(tt - f, dd, S, null, () => { newPhoto(); if (tt > z + 2) { o.strokeStyle = '#ff3a50'; o.lineWidth = 7; o.beginPath(); o.arc(230, -130, 80, 0, 7); o.stroke(); } }, ''); big(tt > z + 2 ? 'MY FATHER' : tt > S.lines[1].s ? 'TAKEN 3 DAYS AGO' : 'NOT THE SAME PHOTO'); }; };
 function boyPhoto() { o.fillStyle = '#9fd0c8'; o.fillRect(-330, -370, 660, 580); o.fillStyle = '#8fd3ff'; o.fillRect(-330, -370, 660, 200); o.fillStyle = '#c4c8cc'; o.fillRect(-300, -260, 600, 300);
   figure2d(-60, 0, 1.1, '#cdb98a', '#3a2a1c', '#efc49c'); figure2d(110, 90, 0.6, '#e8742c', '#4a2e1c', '#efc49c'); o.fillStyle = 'rgba(150,100,40,0.25)'; o.fillRect(-330, -370, 660, 580); }
