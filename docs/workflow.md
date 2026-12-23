@@ -61,3 +61,14 @@ creature on ceiling → drops → face lunges at camera → 0.5 s black → logo
 - Black after the lunge is short (~0.5 s), logo card ~1.5 s.
 
 **Generation:** 1 nano-banana reference image of the lead (face consistency) + OmniFlash 10 s clips (prompt 3–5 shots each), then cut.
+
+## QC rules before approving any real-animated Short (added 23 Dec 2026)
+Lesson from Toyol v1 (5 errors passed a 0.5 s QC: parang gripped by the blade in the hook, toyol switching sides at the climax, a stray hand on a post, footprints that looked like blood, flashlight changing hands).
+- Normal grid every 0.5 s for the whole clip.
+- Every hand–object action (grab, pull, swing, open), every turn of a character, and the entire hook: check every 0.1 s.
+- Count hands/legs/people in every shot; no disembodied limbs.
+- Weapons and tools must be held by the handle.
+- The creature must stay where it was last seen between consecutive shots (no teleporting).
+- Check shape and colour of traces (footprints, liquid): red/brown blobs read as blood.
+- Any error in the hook or climax = regenerate, never patch.
+- Only send the video to the user after this checklist passes, and list what was checked.
