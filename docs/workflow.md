@@ -72,3 +72,7 @@ Lesson from Toyol v1 (5 errors passed a 0.5 s QC: parang gripped by the blade in
 - Check shape and colour of traces (footprints, liquid): red/brown blobs read as blood.
 - Any error in the hook or climax = regenerate, never patch.
 - Only send the video to the user after this checklist passes, and list what was checked.
+
+## Motion realism line (added 25 Dec 2026, user rule)
+Every video prompt (PixVerse / Muse / OmniFlash) must include this line, to force inertia & friction and remove the "plastic" AI motion:
+`heavy motion, natural gravity, subtle cloth drag, 24fps motion blur`
