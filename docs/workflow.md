@@ -76,3 +76,19 @@ Lesson from Toyol v1 (5 errors passed a 0.5 s QC: parang gripped by the blade in
 ## Motion realism line (added 25 Dec 2026, user rule)
 Every video prompt (PixVerse / Muse / OmniFlash) must include this line, to force inertia & friction and remove the "plastic" AI motion:
 `heavy motion, natural gravity, subtle cloth drag, 24fps motion blur`
+
+## Long film rules (added 25 Dec 2026, from KUYANG)
+- Format: 16:9 film 3-4 min, Muse 2 Promo i2v + nano-banana refs, native-language dialogue, English burned subs, no narrator.
+- Hook 0-15 s from the climax clip: keep the full action (fall, leaving the lamp behind, running, stopping, the full scream). Do not cut the scream short. Only the reveal is held back.
+- Shots 2-3 s, but do not cut away a shot that carries the action/emotion (user prefers a cinematic beat over a tiny glitch).
+- Before sending, QC EVERY shot at 1.5-4 fps with large frames, checking:
+  - props used correctly (hammer for nails, never fingers/fists);
+  - headwear on in every shot (peci/kopiah), incl. close-ups;
+  - anatomy in hugs (head/body facing the same way; shoot hugs from the side);
+  - light source never changes type (glass oil lamp stays a glass lamp);
+  - both hands on the paddle, no stray hands to the face;
+  - same character never changes clothes; new characters must look clearly different;
+  - scene order is logical (check the house before saying goodbye, etc.);
+  - set details match the climax (salt/nails on the same window sill);
+  - black bars / stray frames from the reference image at clip starts.
+- Fix by regenerating a short 15 s clip of only the broken beat, then recut.
